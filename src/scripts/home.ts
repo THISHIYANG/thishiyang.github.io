@@ -78,7 +78,7 @@ function openProfile(target:HTMLElement){
   close.type='button';
   close.textContent=lang?'关闭 ×':'Close ×';
   close.onclick=()=>{clearWorld();};
-  header.append(node('span',lang?'杨逸石 / 个人档案':'YISHI YANG / THE CREATOR'),close);
+  header.append(node('span',lang?'杨逸石 / '+worlds[0].zh:'YISHI YANG / '+worlds[0].en),close);
   reader.setAttribute('aria-label',entry.title[lang]);
   reader.append(header,node('h2',entry.title[lang]),node('p',entry.intro[lang]));
   for(const row of entry.entries){
