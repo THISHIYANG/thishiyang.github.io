@@ -1,0 +1,24 @@
+#archive-reader[hidden]{display:none}
+#archive-reader{position:fixed;inset:max(110px,8.6vh) max(14px,.8vw) 7.5vh auto;width:max(36.7vw,365px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--paper,#fff);color:var(--ink,#111);border-left:1px solid;padding:0 clamp(16px,1.5vw,34px) 36px;z-index:16;font:16px/1.8 Arial,"Microsoft Yahei",sans-serif;overflow-wrap:anywhere;outline:none}
+#archive-reader header,#archive-reader nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid;font:12px/1.5 var(--mono,monospace);background:inherit}
+#archive-reader header{position:sticky;top:0;z-index:2;margin-bottom:18px}
+#archive-reader button{background:none;color:inherit;border:0;padding:12px 8px;font:inherit;text-align:left}
+#archive-reader button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+#archive-reader button:disabled{opacity:.35}
+#archive-reader .entry{display:block;width:100%;border-top:1px solid;font-size:15px}
+#archive-reader small{font:11px var(--mono,monospace)}
+#archive-reader h2{font:500 clamp(24px,1.9vw,38px)/1.25 Arial,sans-serif;margin:6px 0 18px}
+#archive-reader h3,#archive-reader article h2{font:bold 19px/1.5 Arial,sans-serif;margin:1.4em 0 .7em}
+#archive-reader p{white-space:pre-line;margin:0 0 1em}
+#archive-reader img{display:block;width:100%;height:auto;margin:14px auto}
+#archive-reader a{text-decoration:underline;color:inherit}
+#archive-reader blockquote{border-left:2px solid;margin:16px 0;padding-left:15px}
+#archive-reader table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}
+#archive-reader td{padding:6px;border:1px solid;vertical-align:top}
+#archive-reader .paper{position:relative;perspective:1300px;aspect-ratio:3/4;max-height:calc(82vh - 118px);max-width:100%;margin:14px auto;user-select:none;touch-action:pan-y}
+#archive-reader .paper img{height:100%;width:100%;object-fit:contain;margin:0;pointer-events:none}
+#archive-reader nav{position:sticky;top:42px;z-index:1}
+#archive-reader nav button{font-size:22px;padding:4px 18px}
+@media(max-width:959px){#archive-reader{width:calc(100vw - 32px);right:16px;bottom:24px;border:1px solid}}
+@media(min-width:960px){body:has(#archive-reader:not([hidden])) .hero-anchor{left:31vw}body:has(#archive-reader:not([hidden])) .letter{font-size:min(10vw,148px)}body:has(#archive-reader:not([hidden])) #copy-ideas{left:auto;right:0}}
+

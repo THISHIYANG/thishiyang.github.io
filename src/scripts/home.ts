@@ -1,3 +1,4 @@
+import { readingArchive, dismissArchive } from './archive-reader';
 import { profiles } from './creator-copy';
 import './creator.css';
 import { worlds, type Language } from '../content/worlds';
@@ -109,6 +110,7 @@ function render(force = false) {
   if (document.documentElement.hasAttribute('data-transition') && !force) return;
   const active = desktop.matches && matchMedia('(hover:hover) and (pointer:fine)').matches ? focused ?? hovered ?? selected : focused ?? selected;
   if (active === shown && !force) return;
+  if(active!=='ideas') dismissArchive();
   if (active !== 'about') closeProfile();
   shown = active;
   hero.toggleAttribute('data-active', !!active);
@@ -140,7 +142,7 @@ buttons.forEach(button => {
     }
   });
   wrapper.addEventListener('focusout', event => {
-    if (wrapper.contains(event.relatedTarget as Node) || reader.contains(event.relatedTarget as Node)) return;
+    if (readingArchive() || wrapper.contains(event.relatedTarget as Node) || reader.contains(event.relatedTarget as Node)) return;
     const world = button.dataset.world;
     if (focused === world) focused = null;
     if (selected === world) selected = null;
@@ -153,6 +155,7 @@ buttons.forEach(button => {
 document.addEventListener('pointermove', event => {
   if (!desktop.matches || event.pointerType !== 'mouse' || document.documentElement.hasAttribute('data-transition') || document.querySelector<HTMLElement>('[data-home]')?.hidden) return;
   if (hero.inert) return;
+  if (readingArchive()) return;
   if (!reader.hidden && !(event.target as Element).closest('[data-world]')) return;
   focused = null;
   let nearest: HTMLButtonElement | undefined;
@@ -184,8 +187,8 @@ document.addEventListener('pointermove', event => {
   render();
 });
 function clearWorld() { selected = hovered = focused = null; resetMovement(); render(); }
-document.documentElement.addEventListener('pointerleave', event => { if(event.pointerType==='mouse') clearWorld(); });
-document.addEventListener('pointerdown', event => { if (!(event.target as Element).closest('[data-letter-world],.controls,#creator-reader')) clearWorld(); });
+document.documentElement.addEventListener('pointerleave', event => { if(event.pointerType==='mouse'&&!readingArchive()) clearWorld(); });
+document.addEventListener('pointerdown', event => { if (!(event.target as Element).closest('[data-letter-world],.controls,#creator-reader,#archive-reader')) clearWorld(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') clearWorld(); });
 reduced.addEventListener('change', resetMovement);
 
@@ -299,4 +302,5 @@ document.addEventListener('thishi:scene-ready', () => {
   selected = hovered = focused = null; resetMovement(); render(true);
   requestAnimationFrame(measureCaptionAnchors);
 });
+
 
