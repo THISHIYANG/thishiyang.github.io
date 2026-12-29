@@ -1,0 +1,16 @@
+---
+import { socials, socialLinks } from '../../content/socials';
+interface Props { carousel?: boolean }
+const { carousel = false } = Astro.props;
+---
+{socials.map(({id, label}, index) => (
+  <a class="social-card" href={socialLinks[id]} target="_blank" rel="noopener noreferrer me"
+    data-social-card={id} aria-label={label} draggable="false"
+    tabindex={carousel && index !== 0 ? -1 : undefined}>
+    <span class="social-card-label">{label}</span>
+    <span class="social-card-media">
+      <img src={`/media/social/${id}.jpg`} width="384" height="384" alt="" draggable="false" />
+    </span>
+    <span class="social-card-index">{String(index + 1).padStart(2, '0')}</span>
+  </a>
+))}

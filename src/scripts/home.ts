@@ -13,6 +13,8 @@ let shown: string | null | undefined;
 let touchLetter: {button:HTMLButtonElement;x:number;y:number;id:number}|undefined;
 let lastTouchLetter: HTMLButtonElement|undefined;
 let lastTouchTime=0;
+// Expanding S can move a link under the original touch before its native click.
+document.addEventListener('pointerdown',()=>{lastTouchLetter=undefined;},true);
 letters.addEventListener('pointerdown',event=>{
   const button=(event.target as Element).closest<HTMLButtonElement>('[data-world]');
   if(event.pointerType==='touch' && button)touchLetter={button,x:event.clientX,y:event.clientY,id:event.pointerId};
@@ -24,7 +26,11 @@ letters.addEventListener('pointerup',event=>{
   lastTouchLetter=tap.button;lastTouchTime=performance.now();tap.button.click();
 });
 document.addEventListener('click',event=>{
-  if(event.isTrusted && performance.now()-lastTouchTime<700 && (event.target as Element).closest('[data-world]')===lastTouchLetter){
+  const target=event.target as Element;
+  if(event.isTrusted && lastTouchLetter && performance.now()-lastTouchTime<700 &&
+    (target.closest('[data-world]')===lastTouchLetter ||
+      (lastTouchLetter.dataset.world==='social' && target.closest('[data-social-carousel]')))){
+    lastTouchLetter=undefined;
     event.preventDefault();event.stopImmediatePropagation();
   }
 },true);

@@ -1,11 +1,21 @@
-export interface SocialItem { id: string; label: string; image: string | null; href: string | null }
-export const socials: SocialItem[] = [
-  {id:'instagram',label:'INSTAGRAM',image:null,href:null},
-  {id:'x',label:'X',image:null,href:null},
-  {id:'xiaohongshu',label:'XIAOHONGSHU',image:null,href:null},
-  {id:'bilibili',label:'BILIBILI',image:null,href:null},
-  {id:'indienova',label:'INDIENOVA',image:null,href:null},
-  {id:'gcores',label:'GCORES',image:null,href:null},
-  {id:'youtube',label:'YOUTUBE',image:null,href:null},
-  {id:'itch',label:'ITCH.IO',image:null,href:null},
-];
+export const socialLinks = {
+  instagram: 'https://www.instagram.com/yyishiii/',
+  x: 'https://x.com/yang_yishi',
+  xiaohongshu: 'https://www.xiaohongshu.com/user/profile/60cafa94000000000101c688',
+  bilibili: 'https://space.bilibili.com/8204175',
+  indienova: 'https://indienova.com/u/yyishii',
+  gcores: 'https://www.gcores.com/users/757712/talks',
+  youtube: 'https://www.youtube.com/@THISHIYANG',
+  itch: 'https://thishi.itch.io/',
+} as const;
+
+export const socials = [
+  { id: 'instagram', label: 'INSTAGRAM' },
+  { id: 'x', label: 'X' },
+  { id: 'xiaohongshu', label: 'XIAOHONGSHU' },
+  { id: 'bilibili', label: 'BILIBILI' },
+  { id: 'indienova', label: 'INDIENOVA' },
+  { id: 'gcores', label: 'GCORES' },
+  { id: 'youtube', label: 'YOUTUBE' },
+  { id: 'itch', label: 'ITCH.IO' },
+] as const;

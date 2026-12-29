@@ -1,4 +1,5 @@
 ---
+import SocialCards from '../worlds/SocialCards.astro';
 import { scenes, letterDestination, type Scene } from '../../content/scenes';
 interface Props { scene?: Scene }
 const { scene } = Astro.props;
@@ -12,6 +13,7 @@ const { scene } = Astro.props;
 <h1 id="scene-title" tabindex="-1" aria-label={scene?.title}><span data-scene-glyph>{scene?.letter}</span></h1>
 <span class="metadata" data-scene-title>{scene?.title}</span>
 </div>
+<nav class="scene-social" aria-label="Social profiles"><SocialCards /></nav>
 </section>
 
 

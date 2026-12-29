@@ -20,7 +20,7 @@ html[data-transition='type'] .identity-unit[data-active] .portrait-proof { trans
 html[data-transition='type'] .identity-unit[data-active] .identity-keyword { color:var(--silver); -webkit-text-stroke:1px var(--ink); font-weight:700; }
 html[data-transition='folder'] .portfolio-sheet { --deal:1 !important; transition-delay:0ms !important; }
 html[data-transition='folder'] .folder-front { transform:translateY(6px) scaleY(.75); transition:transform 140ms var(--motion-ease); }
-html[data-transition='social'] .social-card:not([aria-pressed='true']) { opacity:0 !important; transform:translateZ(-250px) scale(.65) !important; }
+html[data-transition='social'] .social-carousel .social-card:not([aria-current='true']) { opacity:0 !important; transform:translateZ(-250px) scale(.65) !important; }
 html[data-transition='photo'] .life-photo:not([aria-pressed='true']) { opacity:0 !important; transform:translateZ(-250px) scale(.65) !important; }
 html[data-transition='archive'] [data-transition-selected] { transform:translateX(34px); }
 @media(min-width:601px){
@@ -33,3 +33,29 @@ html[data-transition='archive'] [data-transition-selected] { transform:translate
  html[data-transition] * { transition:none !important; animation:none !important; }
 }
 
+
+/* The standalone S page shows every profile at once. */
+.scene-social { display:none; }
+[data-experience][data-scene='social'] .scene-social {
+  position:relative; margin-left:36%; width:min(56%, 720px);
+  padding-block:max(178px, 20svh) 56px;
+  display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(10px, 1.25vw, 24px);
+}
+.scene-social .social-card {
+  position:static; width:100%; height:auto; padding:clamp(8px, 1vw, 12px);
+}
+.scene-social .social-card-media { flex:none; aspect-ratio:1; }
+@media (max-width:1000px) {
+  [data-experience][data-scene='social'] .scene-social {
+    grid-template-columns:repeat(2, minmax(0, 1fr)); width:min(56%, 380px);
+  }
+}
+@media (max-width:600px) {
+  [data-experience][data-scene='social'] .scene-identity {
+    position:static; padding:168px 20px 0; display:flex; gap:10px; align-items:baseline;
+  }
+  [data-experience][data-scene='social'] .scene-identity h1 { font-size:60px; margin:0; }
+  [data-experience][data-scene='social'] .scene-social {
+    width:auto; margin-inline:20px; padding-block:24px 40px;
+  }
+}

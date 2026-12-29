@@ -54,7 +54,7 @@ export function setupScenes() {
   function sourceFor(scene:Scene,trigger?:HTMLElement){
     if(home.hidden)return shell.querySelector<HTMLElement>('[data-scene-glyph]')!;
     const owner=home.querySelector<HTMLElement>(`[data-letter-world="${scene.id}"]`)!;
-    const selectors:Record<string,string>={type:'.letter-glyph',place:'.journey-route',folder:'[data-sheet]:focus, [data-sheet]',social:'[data-social-card][aria-pressed="true"]',photo:'[data-life-photo][aria-pressed="true"]',archive:'[data-archive-drawer]:hover, [data-archive-drawer]:focus, [data-archive-drawer]'};
+    const selectors:Record<string,string>={type:'.letter-glyph',place:'.journey-route',folder:'[data-sheet]:focus, [data-sheet]',social:'[data-social-card][aria-current="true"]',photo:'[data-life-photo][aria-pressed="true"]',archive:'[data-archive-drawer]:hover, [data-archive-drawer]:focus, [data-archive-drawer]'};
     if(trigger?.matches('[data-sheet],[data-archive-drawer]'))return trigger;
     return owner.querySelector<HTMLElement>(selectors[scene.kind])??owner.querySelector<HTMLElement>('.letter-glyph')!;
   }
@@ -192,9 +192,9 @@ export function setupScenes() {
       }
       return;
     }
-    const trigger=target.closest<HTMLElement>('[data-world],[data-identity],.journey-node,[data-sheet],[data-social-card],[data-life-photo],[data-archive-drawer],[data-portfolio]');
+    const trigger=target.closest<HTMLElement>('[data-world],[data-identity],.journey-node,[data-sheet],[data-life-photo],[data-archive-drawer],[data-portfolio]');
     if(!trigger)return;
-    if(trigger.matches('[data-social-card],[data-life-photo]')&&trigger.getAttribute('aria-pressed')!=='true')return;
+    if(trigger.matches('[data-life-photo]')&&trigger.getAttribute('aria-pressed')!=='true')return;
     event.preventDefault();event.stopImmediatePropagation();
     const id=trigger.closest<HTMLElement>('[data-letter-world]')?.dataset.letterWorld;
     void navigate(scenes.find(s=>s.id===id),trigger);

@@ -1,3 +1,4 @@
+import { socialLinks } from './socials';
 import type { Project } from './projects';
 
 export type FieldItemType =
@@ -113,7 +114,7 @@ export const nonProjectFieldItems: FieldItem[] = [
     z: 3,
     year: 2026,
     status: 'WIP',
-    href: '/social',
+    href: socialLinks.instagram,
   },
 
   {
@@ -133,7 +134,7 @@ export const nonProjectFieldItems: FieldItem[] = [
     z: 2,
     year: 2026,
     status: 'WIP',
-    href: '/social',
+    href: socialLinks.xiaohongshu,
   },
 
   {

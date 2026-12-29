@@ -1,7 +1,7 @@
 import { onSwipe } from './touch-swipe';
 const carousel = document.querySelector<HTMLElement>('[data-social-carousel]');
 if (carousel) {
-  const cards = [...carousel.querySelectorAll<HTMLButtonElement>('[data-social-card]')];
+  const cards = [...carousel.querySelectorAll<HTMLAnchorElement>('[data-social-card]')];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   let active = 0;
   let wheel = 0;
@@ -22,7 +22,8 @@ if (carousel) {
       card.style.visibility = visible ? 'visible' : 'hidden';
       card.style.pointerEvents = visible ? 'auto' : 'none';
       card.tabIndex = i === active ? 0 : -1;
-      card.setAttribute('aria-pressed',String(i===active));
+      if (i === active) card.setAttribute('aria-current','true');
+      else card.removeAttribute('aria-current');
       card.setAttribute('aria-hidden',String(!visible));
       card.dataset.offset = String(offset);
     });
@@ -36,7 +37,7 @@ if (carousel) {
       hoverTimer = setTimeout(() => select(index),130);
     });
     card.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
-    card.addEventListener('click', () => { select(index); if (card.dataset.href) location.assign(card.dataset.href); });
+    card.addEventListener('pointerdown', () => clearTimeout(hoverTimer));
     card.addEventListener('focus', () => { if (active !== index) select(index); });
   });
   carousel.addEventListener('wheel', event => {
@@ -51,6 +52,7 @@ if (carousel) {
     if (Math.abs(wheel)>=40 && now-lastWheel>=300) { select(active+Math.sign(wheel));wheel=0;lastWheel=now; }
   },{passive:false});
   carousel.addEventListener('keydown', event => {
+    if (event.code === 'Space') { event.preventDefault(); cards[active].click(); return; }
     if (event.key==='ArrowLeft'||event.key==='ArrowRight') {event.preventDefault();select(active+(event.key==='ArrowRight'?1:-1),true);}
   });
   carousel.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));

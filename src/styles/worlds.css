@@ -84,10 +84,19 @@
   .social-carousel { width:530px; max-width:100%; height:218px; margin-top:18px; position:relative; }
   .social-orbit { position:absolute; inset:0; perspective:750px; }
   .social-card { position:absolute; top:0; left:calc(50% - 80px); width:160px; height:208px; padding:12px; display:flex; flex-direction:column; gap:9px; border:1px solid #0a0a0a; background:#fff; color:#0a0a0a; text-align:left; transform-origin:center; transition:transform 360ms cubic-bezier(.22,.61,.36,1),opacity 360ms cubic-bezier(.22,.61,.36,1); }
-  .social-card-label { font:13px/1.4 var(--mono); }
+  .social-card-label { font:13px/1.4 var(--mono); display:flex; justify-content:space-between; align-items:center; }
   .social-card-media { flex:1; min-height:0; display:block; background:#e9eaeb; }
   .social-card-index { font:13px/1.4 var(--mono); }
-  .social-card[aria-pressed=true] .social-card-media { background:#c7c9cc; }
+  .social-card-media img { display:block; filter:grayscale(1); }
+
+  .social-card-label::after { content:'↗'; font:14px/1 Arial,sans-serif; }
+  .social-card:focus-visible { background:var(--ink); color:var(--paper); }
+  @media (hover:hover) {
+    .social-card:hover { background:var(--ink); color:var(--paper); }
+  }
+  @media (min-width:601px) and (max-width:1230px) {
+    .social-carousel { overflow:clip; overflow-clip-margin:6px; }
+  }
 }
 @media (prefers-reduced-motion:reduce) {
   .portfolio-sheet,.social-card { transition:none !important; transition-delay:0s !important; }
