@@ -1,4 +1,3 @@
-import { getProjects } from './projects';
 
 export interface ArchiveWork {
   id: string; name: string; chinese?: string; title: string; date: string;
@@ -34,12 +33,3 @@ export const portfolioChapters: ArchiveChapter[] = [
 ];
 // Stable project IDs are independent of per-chapter display numbering.
 export const portfolioWorkNumber = (index: number) => String(index + 1).padStart(2, '0');
-// Set projectSlug only when the corresponding documented collection entry exists.
-export async function getPortfolioDetails() {
-  const projects = await getProjects();
-  const available = new Map(projects.map(project => [project.data.slug, '/work/' + project.data.slug]));
-  return new Map(portfolioChapters.flatMap(chapter => chapter.works).flatMap(work => {
-    const href = work.projectSlug && available.get(work.projectSlug);
-    return href ? [[work.id, href] as const] : [];
-  }));
-}

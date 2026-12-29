@@ -21,13 +21,11 @@ Open http://localhost:4321/. Preview serves the production build from dist/.
 - src/components/worlds/: Creator Identity, Journey Map, Portfolio Folder, Social Carousel, Life Album and Archive Cabinet.
 - src/components/cursor/, transition/, scene/: DOT pointer, signature transitions and destination shells.
 - src/content/: editable typed content and route definitions.
-- src/layouts/, pages/: document layout and seven statically generated routes.
+- src/layouts/, pages/: document layout and static routes.
 - src/scripts/, styles/: interactions, accessible navigation and responsive styling.
 - public/: current favicon and OFL licenses for the two fonts bundled from Fontsource. Font license links are included in the document head.
 
-Routes: /, /about, /journey, /work, /social, /life, /archive.
-
-The six worlds retain their individual hover/focus behavior and transitions. Semantic controls, keyboard focus, reduced motion, touch fallback and direct route entry are supported. Destination content and media remain intentional placeholders.
+Routes: /, /about, /journey. The six homepage letters provide inline previews. Only the social profile cards open external links.
 
 IBM Plex Mono and Noto Sans SC are bundled locally under the SIL Open Font License. Display text uses the system Arial/Helvetica stack. No external font request is required.
 

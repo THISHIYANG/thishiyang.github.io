@@ -1,8 +1,8 @@
 @media(max-width:600px){
   .site-header{top:24px;left:20px;right:20px;gap:12px}
   .identity-name{font-size:12px}.identity .metadata{font-size:11px}
-  .control-group{font-size:11px}.language-control button{min-width:30px;min-height:36px}
-  .mode-control{display:none}
+  .control-group{font-size:11px}.language-control button{min-width:30px;min-height:28px}
+  .mode-control button{min-height:28px}
   .hero-anchor{top:42svh;width:calc(100% - 40px)}
   .letters{display:flex;flex-direction:row;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:center;position:static}
   .hero-letter{position:static;flex:0 0 auto}
@@ -16,7 +16,8 @@
   .hero-letter[data-active] .letter-detail::before{display:none}
   .detail-title{font-size:12px;line-height:1.4}
   .letter-detail p{font-size:22px;line-height:1.35;margin-top:18px;overflow-wrap:anywhere}
-  .creator-identity{max-width:100%}.portrait-proof{left:auto;right:0;top:calc(var(--row)*30px);width:38px;height:48px}
+  .letter-detail .creator-identity p{font-size:clamp(16px,6.25vw,22px)}
+  .creator-identity{max-width:100%}.portrait-proof{left:auto;right:0;top:-4px;width:38px}.identity-unit{padding-right:46px}
   .identity-keyword{max-width:calc(100vw - 86px)}
   .journey-map{width:100%;height:auto;margin-top:20px}
   .journey-route{display:none}
@@ -32,13 +33,10 @@
   .life-album{width:100%;height:240px;touch-action:pan-x}
   .life-album *{touch-action:pan-x}.life-space{overflow:clip}
   .life-photo{left:calc(50% - 75px);top:70px}
-  .archive-cabinet{width:100%;max-height:300px;padding-right:23px}
-  .archive-row{height:42px}.archive-category,.archive-number{font-size:11px}.archive-title{font-size:12px;white-space:normal}
-  .archive-drawer[aria-expanded=true]{transform:translateX(18px)}
-  .archive-drawer[aria-expanded=true] .archive-title{opacity:1}
-  .archive-drawer[aria-expanded=true] .archive-category{opacity:0}
+  .archive-cabinet{width:100%;padding-right:23px}
+  .archive-row{height:42px}.archive-category,.archive-number{font-size:11px}
   .scene-nav{top:98px;left:20px;right:20px;justify-content:center;flex-wrap:nowrap;gap:4px;font-size:18px}
-  .scene-nav a{padding:10px;min-width:40px;text-align:center}
+  .scene-nav :is(a,button){padding:10px;min-width:40px;text-align:center}
   .scene-identity{top:29svh;left:12vw}
 }
 @media(pointer:coarse),(hover:none){.dot-pointer{display:none!important}}

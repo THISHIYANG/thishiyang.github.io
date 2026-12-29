@@ -1,17 +1,17 @@
 ---
-import { worlds } from '../../content/worlds';
-const creator = worlds.find(world => world.id === 'about')!;
-const identities = ['Illustrator', 'Game Designer', 'Educator', '插画师', '游戏设计师', '教育者'];
-const tokens = (copy: string) => copy.split(/(Illustrator|Game Designer|Educator|插画师|游戏设计师|教育者)/g);
+import { identities } from '../../content/worlds';
 ---
 <div class="creator-identity world-object" data-creator>
-{(['en', 'zh'] as const).map(language => (
-<p data-lang={language} hidden={language !== 'en'}>{tokens(language === 'en' ? creator.note : creator.noteZh).map(token => {
-  const index = identities.indexOf(token);
-  const number = index % 3;
-  return index < 0 ? token : <span class="identity-unit" style={`--row:${number}`} data-identity-unit><button type="button" class="identity-keyword" data-identity data-width-text={token} aria-controls={`portrait-${language}-${number}`} aria-expanded="false"><span>{token}</span></button><span class="portrait-proof" id={`portrait-${language}-${number}`} role="img" aria-label={`${token} — portrait placeholder ${number + 1}`} aria-hidden="true"><span>0{number + 1}</span></span></span>;
-})}</p>
-))}
+  {(['en','zh'] as const).map(lang => (
+    <p data-lang={lang} hidden={lang !== 'en'}>
+      {identities.map(item => (
+        <span class="identity-unit" data-identity-unit>{item.before[lang]}<button type="button"
+          class="identity-keyword" data-identity
+          aria-controls={`portrait-${lang}-${item.id}`} aria-expanded="false"><span>{item[lang]}</span></button>{item.after[lang]}<span
+          class="portrait-proof" id={`portrait-${lang}-${item.id}`} aria-hidden="true">
+          <img src={`/media/portraits/${item.id}.webp`} alt={item[lang]} />
+        </span></span>
+      ))}
+    </p>
+  ))}
 </div>
-
-

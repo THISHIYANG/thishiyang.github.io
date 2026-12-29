@@ -65,6 +65,8 @@ if (album) {
     content(card,indices.get(card)!);
     card.addEventListener('click',()=>{
       const offset=indices.get(card)!-current;
+      const url=photos[mod(current)].playUrl;
+      if (!offset && url && /^https?:\/\//i.test(url)) window.open(url,'_blank','noopener,noreferrer');
       if(offset){queued=offset-Math.sign(offset);advance(Math.sign(offset));}
     });
   });
@@ -83,5 +85,3 @@ if (album) {
   onSwipe(album,'y',step=>advance(step));
   paint();
 }
-
-

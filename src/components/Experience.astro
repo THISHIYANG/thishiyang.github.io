@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FieldCanvas from './field/FieldCanvas.astro';
-import DevlogIndex from './archive/DevlogIndex.astro';
 import SiteHeader from './SiteHeader.astro';
 import LetterHero from './LetterHero.astro';
 import SceneShell from './scene/SceneShell.astro';
@@ -17,7 +16,6 @@ const { scene } = Astro.props;
 <main id="main" tabindex="-1">
 <div data-home hidden={!!scene}><LetterHero /><FieldCanvas /></div>
 <SceneShell scene={scene} />
-<DevlogIndex />
 </main>
 </div>
 <SceneTransition />
@@ -31,5 +29,3 @@ const { scene } = Astro.props;
     setupPointer();
     setupScenes();</script>
 </BaseLayout>
-
-

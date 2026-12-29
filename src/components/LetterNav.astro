@@ -13,7 +13,7 @@ import ArchiveCabinet from './worlds/ArchiveCabinet.astro';
 <button class="letter" type="button" data-world={world.id} aria-label={`${world.letter} — ${world.en}`} aria-pressed="false" aria-controls={`copy-${world.id}`} aria-describedby={`copy-${world.id}`}><span class="letter-glyph" aria-hidden="true">{world.letter}</span></button>
 <div class="letter-detail" id={`copy-${world.id}`} aria-hidden="true">
 <span class="letter-rule" aria-hidden="true"></span><div class="letter-copy-content"><span class="detail-title metadata" data-detail-title>{world.en}</span>
-<p data-detail-note>{world.note}</p>
+{world.id !== 'about' && <p data-detail-note>{world.note}</p>}
 {world.id === 'about' && <CreatorIdentity />}
 {world.id === 'work' && <JourneyMap />}
 {world.id === 'games' && <PortfolioFolder />}
@@ -25,7 +25,3 @@ import ArchiveCabinet from './worlds/ArchiveCabinet.astro';
 </div>
 ))}
 </div>
-
-
-
-

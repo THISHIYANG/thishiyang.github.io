@@ -1,4 +1,5 @@
-import { scenes, sceneAt, letterDestination, type Scene } from '../content/scenes';
+import { worlds } from '../content/worlds';
+import { sceneAt, type Scene } from '../content/scenes';
 
 export function setupScenes() {
   const root=document.documentElement;
@@ -40,22 +41,19 @@ export function setupScenes() {
       shell.querySelector('[data-scene-title]')!.textContent=zh?scene.zh:scene.title;
       heading.setAttribute('aria-label',zh?scene.zh:scene.title);
     }
-    shell.querySelectorAll<HTMLAnchorElement>('[data-scene]').forEach(link=>{
-      const target=scenes.find(item=>item.id===link.dataset.scene)!;
-      link.href=letterDestination(target,scene)?.path??'/';
-      link.setAttribute('aria-label',target.id===scene?.id ? `${zh?target.zh:target.title} — ${zh?'返回首页':'return home'}` : (zh?target.zh:target.title));
-      if(link.dataset.scene===scene?.id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+    shell.querySelectorAll<HTMLElement>('[data-home-world]').forEach(button=>{
+      const world=worlds.find(item=>item.id===button.dataset.homeWorld)!;
+      button.setAttribute('aria-label',zh?world.zh:world.en);
     });
     document.title='this is ishi.';
     document.dispatchEvent(new CustomEvent('thishi:scene-ready',{detail:{scene:scene?.id??'home'}}));
     if(focus)(scene?heading:document.querySelector<HTMLElement>('#main'))?.focus({preventScroll:true});
   }
   function commit(scene:Scene|undefined){current=scene;history.pushState(null,'',scene?.path??'/');window.scrollTo({top:0,behavior:'instant'});}
-  function sourceFor(scene:Scene,trigger?:HTMLElement){
+  function sourceFor(scene:Scene){
     if(home.hidden)return shell.querySelector<HTMLElement>('[data-scene-glyph]')!;
     const owner=home.querySelector<HTMLElement>(`[data-letter-world="${scene.id}"]`)!;
-    const selectors:Record<string,string>={type:'.letter-glyph',place:'.journey-route',folder:'[data-sheet]:focus, [data-sheet]',social:'[data-social-card][aria-current="true"]',photo:'[data-life-photo][aria-pressed="true"]',archive:'[data-archive-drawer]:hover, [data-archive-drawer]:focus, [data-archive-drawer]'};
-    if(trigger?.matches('[data-sheet],[data-archive-drawer]'))return trigger;
+    const selectors={type:'.letter-glyph',place:'.journey-route'};
     return owner.querySelector<HTMLElement>(selectors[scene.kind])??owner.querySelector<HTMLElement>('.letter-glyph')!;
   }
   function surfaceFor(source:HTMLElement,kind:string){
@@ -84,10 +82,9 @@ export function setupScenes() {
   }
   async function navigate(scene:Scene|undefined,trigger?:HTMLElement){
     if(busy||scene?.id===current?.id)return;
-    if(scene?.id==='games'){window.location.assign('/portfolio/');return;}
     const ticket=++generation;origin=trigger;busy=true;
     document.dispatchEvent(new CustomEvent('thishi:freeze',{detail:{id:scene?.id}}));
-    const source=scene?sourceFor(scene,trigger):undefined;
+    const source=scene?sourceFor(scene):undefined;
     source?.setAttribute('data-transition-selected','');
     if(!home.hidden)home.getAnimations({subtree:true}).forEach(a=>{if(a.playState==='running'){a.pause();paused.add(a);}});
     root.dataset.transition=scene?.kind??'return';document.querySelector('#main')?.setAttribute('aria-busy','true');cursor();
@@ -120,89 +117,29 @@ export function setupScenes() {
         await animate(seam,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],240);
         if(ticket!==generation)return;reveal(scene);
         await animate(shell,[{clipPath:`inset(${y}px 0 ${Math.max(0,innerHeight-y)}px 0)`},{clipPath:'inset(0% 0 0% 0)'}],220);
-      }else{
-        const {surface,box,clone,frame,frameSvg}=surfaceFor(source!,scene.kind);
-        const inset=scene.kind==='archive'?24:0;
-        // The fixed surface owns all geometry. The original hero never reflows.
-        void animate(clone,[{opacity:1},{opacity:0}],45);
-        if(frame)void animate(frame,[{transform:`translate(${box.x}px,${box.y}px) scale(1,1)`},{transform:`translate(${inset}px,${inset}px) scale(${(innerWidth-inset*2)/box.width},${(innerHeight-inset*2)/box.height})`}],360);
-        await animate(surface,[{transform:'translate(0,0) scale(1,1)'},{transform:`translate(${inset-box.x}px,${inset-box.y}px) scale(${(innerWidth-inset*2)/box.width},${(innerHeight-inset*2)/box.height})`}],360);
-        if(ticket!==generation)return;reveal(scene);
-        if(frameSvg)void animate(frameSvg,[{opacity:1},{opacity:0}],120);
-        await animate(surface,[{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:'inset(0% 0% 100% 0%)'}],120);
       }
       if(ticket===generation)commit(scene);
     }catch(error){console.error('Scene transition fallback',error);if(ticket===generation){commit(scene);reveal(scene);}}
     finally{if(ticket===generation)cleanup();}
   }
-  // Project links leave the scene router, but use its existing transition layer
-  // and cursor state before the browser loads the statically generated detail page.
-  async function navigateProject(link: HTMLAnchorElement) {
-    if (busy) return;
-    busy = true;
-    origin = link;
-    root.dataset.transition = 'folder';
-    document.querySelector('#main')?.setAttribute('aria-busy', 'true');
-    cursor();
-    const box = link.getBoundingClientRect();
-    const surface = document.createElement('div');
-    surface.className = 'transition-surface';
-    Object.assign(surface.style, {
-      left: `${box.left}px`,
-      top: `${box.top}px`,
-      width: `${box.width}px`,
-      height: `${box.height}px`,
-      border: '1px solid var(--ink)',
+  shell.querySelectorAll<HTMLElement>('[data-home-world]').forEach(button=>{
+    button.addEventListener('click',async()=>{
+      if(busy)return;
+      await navigate(undefined,button);
+      if(!home.hidden)document.dispatchEvent(new CustomEvent('thishi:preview',{detail:button.dataset.homeWorld}));
     });
-    layer.append(surface);
-    try {
-      await animate(surface, [
-        { transform: 'translate(0,0) scale(1,1)' },
-        { transform: `translate(${-box.left}px,${-box.top}px) scale(${innerWidth / box.width},${innerHeight / box.height})` },
-      ], 260);
-      window.location.assign(link.href);
-      window.setTimeout(() => { if (document.visibilityState === 'visible') cleanup(); }, 1500);
-    } catch {
-      cleanup();
-      window.location.assign(link.href);
-    }
-  }
-  // Capture before artifact selection handlers: side cards select, active cards enter.
+  });
   document.addEventListener('click',event=>{
     if(busy){event.preventDefault();event.stopImmediatePropagation();return;}
     if(event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
     const target=event.target as Element;
-    const projectLink=target.closest<HTMLAnchorElement>('.work-project-row, [data-field-peek] [data-peek-open][href^="/work/"]');
-    if (projectLink && !reduced.matches) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      void navigateProject(projectLink);
-      return;
-    }
-    const link=target.closest<HTMLElement>('a[data-scene]');
-    if(link){event.preventDefault();event.stopImmediatePropagation();const targetScene=scenes.find(s=>s.id===link.dataset.scene);void navigate(targetScene?letterDestination(targetScene,current):undefined,link);return;}
-    if(home.hidden)return;
-    if(!desktop.matches || matchMedia('(hover:none), (pointer:coarse)').matches){
-      const folder=target.closest<HTMLElement>('[data-portfolio]');
-      if(folder){event.preventDefault();event.stopImmediatePropagation();void navigate(scenes.find(scene=>scene.id==='games'),folder);return;}
-      const letter=target.closest<HTMLElement>('[data-world]');
-      if(letter?.getAttribute('aria-pressed')==='true'){
-        event.preventDefault();event.stopImmediatePropagation();
-        void navigate(scenes.find(s=>s.id===letter.dataset.world),letter);
-      }
-      return;
-    }
-    const trigger=target.closest<HTMLElement>('[data-world],[data-identity],.journey-node,[data-sheet],[data-life-photo],[data-archive-drawer],[data-portfolio]');
-    if(!trigger)return;
-    if(trigger.matches('[data-life-photo]')&&trigger.getAttribute('aria-pressed')!=='true')return;
-    event.preventDefault();event.stopImmediatePropagation();
-    const id=trigger.closest<HTMLElement>('[data-letter-world]')?.dataset.letterWorld;
-    void navigate(scenes.find(s=>s.id===id),trigger);
+    const link=target.closest<HTMLElement>('a[data-scene="home"]');
+    if(link){event.preventDefault();void navigate(undefined,link);}
   },true);
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&busy){event.preventDefault();generation++;cleanup();reveal(current);origin?.focus({preventScroll:true});return;}
     const target=event.target as HTMLElement;
-    if((event.code==='Space'&&target.matches('a[data-scene]'))||((event.key==='Enter'||event.code==='Space')&&target.matches('[data-portfolio]'))){event.preventDefault();target.click();}
+    if((event.code==='Space'&&target.matches('a[data-scene]'))){event.preventDefault();target.click();}
   });
   document.addEventListener('keydown',event=>{if(busy && event.key!=='Escape'){event.preventDefault();event.stopImmediatePropagation();}},true);
   document.addEventListener('wheel',event=>{if(busy){event.preventDefault();event.stopImmediatePropagation();}},{capture:true,passive:false});
@@ -210,9 +147,3 @@ export function setupScenes() {
   document.addEventListener('thishi:language',()=>reveal(current,false));
   reveal(current,false);
 }
-
-
-
-
-
-

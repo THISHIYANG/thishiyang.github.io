@@ -36,7 +36,7 @@ document.addEventListener('click',event=>{
 },true);
 function render(force = false) {
   if (document.documentElement.hasAttribute('data-transition') && !force) return;
-  const active = desktop.matches && matchMedia('(hover:hover) and (pointer:fine)').matches ? focused ?? hovered ?? selected : selected;
+  const active = desktop.matches && matchMedia('(hover:hover) and (pointer:fine)').matches ? focused ?? hovered ?? selected : focused ?? selected;
   if (active === shown && !force) return;
   shown = active;
   hero.toggleAttribute('data-active', !!active);
@@ -51,22 +51,36 @@ function render(force = false) {
     button.setAttribute('aria-pressed', String(button.dataset.world === selected));
   });
   clearIdentity();
+  clearStation();
 }
 function resetMovement() {
   buttons.forEach(button => { button.style.removeProperty('--mx'); button.style.removeProperty('--my'); });
 }
 buttons.forEach(button => {
-  button.addEventListener('focus', () => { if (button.matches(':focus-visible')) { focused = button.dataset.world!; render(); } });
-  button.addEventListener('blur', () => { if (!desktop.matches) { focused = null; render(); } });
-  button.addEventListener('click', () => { selected = selected === button.dataset.world ? null : button.dataset.world!; render(); });
+  button.addEventListener('click', () => {
+    if (desktop.matches && matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    selected = selected === button.dataset.world ? null : button.dataset.world!; render(); });
   const wrapper = button.parentElement!;
-  wrapper.addEventListener('focusin', event => { if (desktop.matches) { focused = button.dataset.world!; render(); const unit = (event.target as Element).closest<HTMLElement>('[data-identity-unit]'); if (unit) setIdentity(unit); } });
-  wrapper.addEventListener('focusout', event => { if (!wrapper.contains(event.relatedTarget as Node)) { focused = null; render(); } });
+  wrapper.addEventListener('focusin', event => {
+    if ((event.target as Element).matches(':focus-visible') || (desktop.matches && matchMedia('(hover:hover)').matches)) {
+      focused = button.dataset.world!;
+      render();
+    }
+  });
+  wrapper.addEventListener('focusout', event => {
+    if (wrapper.contains(event.relatedTarget as Node)) return;
+    const world = button.dataset.world;
+    if (focused === world) focused = null;
+    if (selected === world) selected = null;
+    if (hovered === world) hovered = null;
+    render();
+  });
 });
 // The caption and artifact belong to their letter. The union bridges the small
 // gap below the glyph without leaving a timer that could select a stale world.
 document.addEventListener('pointermove', event => {
   if (!desktop.matches || event.pointerType !== 'mouse' || document.documentElement.hasAttribute('data-transition') || document.querySelector<HTMLElement>('[data-home]')?.hidden) return;
+  if (hero.inert) return;
   focused = null;
   let nearest: HTMLButtonElement | undefined;
   let distance = 86;
@@ -103,34 +117,48 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clea
 reduced.addEventListener('change', resetMovement);
 
 const identityUnits = [...document.querySelectorAll<HTMLElement>('[data-identity-unit]')];
-let activeIdentity: HTMLElement | null = null;
-function setIdentity(unit: HTMLElement | null) {
-  activeIdentity = unit;
-  identityUnits.forEach(item => {
-    const on = item === unit;
-    item.toggleAttribute('data-active', on);
-    item.querySelector('button')!.setAttribute('aria-expanded', String(on));
-    item.querySelector('.portrait-proof')!.setAttribute('aria-hidden', String(!on));
+const stations = [...document.querySelectorAll<HTMLElement>('.journey-node')];
+function clearStation() {
+  stations.forEach(node => node.removeAttribute('data-preview'));
+}
+function clearIdentity() {
+  identityUnits.forEach(unit => {
+    unit.removeAttribute('data-active');
+    unit.querySelector('button')!.setAttribute('aria-expanded','false');
+    unit.querySelector('.portrait-proof')!.setAttribute('aria-hidden','true');
   });
 }
-function clearIdentity() { setIdentity(null); }
-identityUnits.forEach(unit => {
-  const button = unit.querySelector<HTMLButtonElement>('button')!;
-  button.addEventListener('pointerenter', event => { if(event.pointerType==='mouse') setIdentity(unit); });
-  button.addEventListener('focus', () => setIdentity(unit));
-  button.addEventListener('click', () => setIdentity(unit));
-  button.addEventListener('blur', clearIdentity);
+function preview(target: HTMLElement) {
+  clearIdentity();
+  clearStation();
+  const unit = target.closest<HTMLElement>('[data-identity-unit]');
+  if (unit) {
+    unit.setAttribute('data-active','');
+    target.setAttribute('aria-expanded','true');
+    unit.querySelector('.portrait-proof')!.setAttribute('aria-hidden','false');
+  } else target.setAttribute('data-preview','');
+}
+for (const target of [...stations, ...document.querySelectorAll<HTMLElement>('[data-identity]')]) {
+  target.addEventListener('pointerenter', e => { if(e.pointerType==='mouse') preview(target); });
+  target.addEventListener('pointerleave', e => {
+    if(e.pointerType==='mouse') { clearIdentity(); clearStation(); }
+  });
+  target.addEventListener('focus', () => preview(target));
+  target.addEventListener('blur', () => { clearIdentity(); clearStation(); });
+  target.addEventListener('click', () => {
+    if(matchMedia('(hover:none), (pointer:coarse)').matches) preview(target);
+  });
+}
+document.addEventListener('pointerdown',event=>{
+  if(!(event.target as Element).closest('[data-identity],.journey-node')) {
+    clearIdentity(); clearStation();
+  }
 });
-document.querySelector('[data-creator]')?.addEventListener('pointermove', event => {
-  if (!activeIdentity || (event as PointerEvent).pointerType !== 'mouse') return;
-  const pointer = event as PointerEvent;
-  const target = (pointer.target as Element).closest<HTMLElement>('[data-identity-unit]');
-  if (target) { setIdentity(target); return; }
-  const word = activeIdentity.querySelector('button')!.getBoundingClientRect();
-  const frame = activeIdentity.querySelector('.portrait-proof')!.getBoundingClientRect();
-  if (pointer.clientX < word.left || pointer.clientX > frame.right || pointer.clientY < Math.min(word.top,frame.top) || pointer.clientY > Math.max(word.bottom,frame.bottom)) clearIdentity();
+document.addEventListener('thishi:preview',event=>{
+  selected = (event as CustomEvent<string>).detail;
+  render(true);
+  buttons.find(button=>button.dataset.world===selected)?.focus({preventScroll:true});
 });
-document.querySelector('[data-creator]')?.addEventListener('pointerleave', event => { if((event as PointerEvent).pointerType==='mouse') clearIdentity(); });
 
 document.querySelectorAll<HTMLButtonElement>('[data-language]').forEach(button => {
   button.addEventListener('click', () => {
@@ -141,7 +169,8 @@ document.querySelectorAll<HTMLButtonElement>('[data-language]').forEach(button =
       item.setAttribute('aria-label',`${worlds[index].letter} — ${worlds[index][language]}`);
       const panel = document.getElementById(item.getAttribute('aria-controls')!)!;
       panel.querySelector('[data-detail-title]')!.textContent = worlds[index][language];
-      panel.querySelector('[data-detail-note]')!.textContent = language === 'en' ? worlds[index].note : worlds[index].noteZh;
+      const note=panel.querySelector('[data-detail-note]');
+      if(note) note.textContent = language === 'en' ? worlds[index].note : worlds[index].noteZh;
     });
     document.querySelectorAll<HTMLElement>('[data-lang]').forEach(item => { item.hidden = item.dataset.lang !== language; });
     clearIdentity();
@@ -159,6 +188,8 @@ if (tagline) {
 document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button => {
   button.addEventListener('click', () => {
     const field = button.dataset.mode === 'field';
+    clearWorld();
+    hero.inert = field;
     document.documentElement.dataset.mode = field ? 'field' : 'index';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--paper').trim());
     document.querySelectorAll('[data-mode]').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
@@ -187,10 +218,8 @@ render();
 
 
 document.addEventListener('thishi:freeze', event => {
-  const identity = activeIdentity;
   selected = (event as CustomEvent<{id?:string}>).detail.id ?? null;
   focused = hovered = null; render(true);
-  if (identity && selected === 'about') setIdentity(identity);
 });
 document.addEventListener('thishi:scene-ready', () => {
   selected = hovered = focused = null; resetMovement(); render(true);
