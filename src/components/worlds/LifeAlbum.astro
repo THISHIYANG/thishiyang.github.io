@@ -14,7 +14,7 @@ import { life } from '../../content/life';
   <ol>
     <li><button type="button" data-game>Pseudo-Human Test <span>伪人测试 ↗</span></button></li>
     <li><button type="button" data-game>Astra Nexus <span>星群 ↗</span></button></li>
-    <li>Toyduet <span>玩具岛</span></li>
+    <li><button type="button" data-game>TOYDUET <span>玩具岛 ↗</span></button></li>
   </ol>
 <article hidden>
 <h2 data-lang="en" lang="en"  class="line-0">Pseudo-Human Test</h2>
@@ -112,6 +112,41 @@ import { life } from '../../content/life';
 <p>By breaking down scattered information into individual nodes and establishing traceable connections, the distribution of clues, information dependencies, and event relationships became easier to visualize and manage. This exploration provided a structural foundation for subsequent interaction design and workflow refinement.</p>
 <p>Based on the game's information architecture and interaction requirements, I categorized content into three node types: Entity, Information, and Function. Through sketches and prototyping, I explored their visual forms, attributes, and connections, developing a node-based framework for narrative organization and information retrieval.</p></details>
 </article>
+<article hidden lang="en" id="toyduet">
+<h2>TOYDUET</h2>
+<small>2026.10 - 2026.11</small>
+<video controls playsinline preload="none" poster="/practice/toyduet/cover.webp" src="/practice/toyduet/trailer.mp4" aria-label="TOYDUET trailer"></video>
+<nav aria-label="TOYDUET links">
+<a href="https://thishi.itch.io/toyduet" target="_blank" rel="noopener noreferrer">Play on itch.io ↗</a>
+<a href="https://youtu.be/j6s_zdUJwEg" target="_blank" rel="noopener noreferrer">Trailer · YouTube ↗</a>
+<a href="https://youtu.be/-stoYkh4wLw" target="_blank" rel="noopener noreferrer">Walkthrough · YouTube ↗</a>
+</nav>
+<p class="line-2">Project Lead / Game Design / Core Mechanics Design / Systems &amp; Balancing / Level Design / UI &amp; Visual Design / Godot Implementation</p>
+<p>TOYDUET is a narrative puzzle game built around marble launching and toy-card construction. On an island shaped by paper crafts and forgotten toys, players combine toy abilities and plan marble trajectories to solve a series of inventive challenges. As the journey unfolds, the story of two marbles—meeting, parting, waiting, and forgetting—gradually comes to light. It is an adventure through childhood and time, and a journey to rediscover memories once left behind.</p><p>Led the project and developed its core gameplay around marble launching and toy-card construction. Designed card effects, system rules, and level objectives; established the UI and visual direction; created game assets and implemented the playable prototype in Godot. Also coordinated production and iterative development within a two-person team.</p>
+<div class="ph-grid">
+<button type="button"><img loading="lazy" src="/practice/toyduet/1.webp" alt="TOYDUET · Cover illustration"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/2.webp" alt="TOYDUET · Paper island model"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/3.gif" alt="TOYDUET · Marble and paper in motion"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/4.gif" alt="TOYDUET · Toy mechanisms in motion"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/5.webp" alt="TOYDUET · Rotating platform puzzle"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/6.webp" alt="TOYDUET · Domino puzzle"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/7.webp" alt="TOYDUET · Piano keys"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/8.webp" alt="TOYDUET · Chessboard setup"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/9.webp" alt="TOYDUET · Chessboard progression"/></button>
+<button type="button"><img loading="lazy" src="/practice/toyduet/10.webp" alt="TOYDUET · Chessboard solution"/></button>
+</div>
+<details><summary>Development notes</summary><p>You arrive on an island from memory. Old toys lie scattered across it, along with a glass marble and a folded piece of paper. TOYDUET is a single-player puzzle game featuring two characters with distinct abilities. Switch between the marble and the folded paper, and use their abilities to explore twelve puzzles built from everyday toys. Here, properties can be borrowed and transferred. Rotation, magnetism, quantity, and rhythm allow seemingly unrelated toys to interact in new ways.</p>
+<p>TOYDUET began at thatgamejam #2. Inspired by the theme track’s music-box melody, oceanic rhythm, and dreamlike atmosphere, we sought to translate its emotional qualities into an interactive experience. The concept gradually centered on time and memory, with two marbles and a folded-paper island forming the foundation of a journey through childhood, friendship, and forgetting.</p>
+<p>From pop-up books and music boxes to glass marbles and miniature islands, everyday objects became the visual and narrative foundations of the game. We explored folding and unfolding paper as a spatial language, transforming familiar childhood toys into vessels for rediscovering memories.</p>
+<p>During early development, we used Blender to build 3D greybox environments, exploring the spatial structure, pathways, and object placement of the paper island. By iterating on platforms, mechanisms, and interaction points, we tested how the marble and folded-paper character could work together, gradually establishing the spatial rules and foundational gameplay framework.</p>
+<p>Following the early spatial prototypes, development moved into engine implementation and visual asset testing. I progressively integrated the scenes into Godot, working on scene assembly, object placement, and scripting. In parallel, I built a custom illustration workbench to manage visual presets, color palettes, and rendering parameters, enabling rapid iteration and comparison across different visual styles.</p>
+<p>To streamline visual development, I built a custom illustration workbench that integrates scene previews, color palettes, visual presets, and rendering controls into a unified interface, enabling rapid iteration and reuse of visual configurations.</p>
+<p>Different visual presets were tested against the same scene to compare color, line treatment, and rendering aesthetics. This process explored how different rendering approaches could shape the game's visual identity and informed subsequent art direction.</p>
+<p>The Glass Marble can remotely link objects within a limited range, establishing interactions between them. Players observe object properties and connections to discover new ways of activating mechanisms.</p>
+<p>Accordion Paper must attach to a target object to modify its existing, adjustable parameters through folding and modulation, such as scale or other supported properties. Rather than creating new properties, it changes the conditions under which existing mechanisms operate.</p>
+<p>I designed and iterated part of the game's puzzle levels, transforming the properties of everyday toys, their trigger conditions, and spatial relationships into logical challenges. By combining the abilities of both characters, I explored new interactions between objects and developed the underlying logic of each puzzle.</p>
+<p>Built around the dual-character mechanics of a glass marble and folded paper, TOYDUET combines toy-inspired mechanisms with spatial puzzles to create an experience centered on observation, experimentation, and combination. The project is presented through its key visual, environment renders, gameplay walkthrough, trailer, and itch.io page.</p></details>
+</article>
 <dialog aria-label="Image viewer"><button type="button" aria-label="Close image"><img alt=""/></button></dialog>
 </aside>
 <style is:global>
@@ -147,7 +182,16 @@ import { life } from '../../content/life';
 #game-index article .line-22{border-top:1px solid #999;padding-top:18px;margin-top:22px}
 #game-index .ph-grid{margin:18px 0}
 #game-index dialog img{width:auto;max-width:92vw;max-height:90vh}
-#astra video{display:block;width:100%;aspect-ratio:16/9;background:#1b1721;margin:16px 0 10px}
-#astra a,#astra summary{font:14px/1.6 monospace;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#astra details{border-top:1px solid;padding:14px 0}
+:is(#astra,#toyduet) video{display:block;width:100%;aspect-ratio:16/9;background:#1b1721;margin:16px 0 10px}
+:is(#astra,#toyduet) a,:is(#astra,#toyduet) summary{font:14px/1.6 monospace;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+:is(#astra,#toyduet) details{border-top:1px solid;padding:14px 0}
+#toyduet video{aspect-ratio:7/3;background:#121212}
+#toyduet nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin:12px 0 18px}
+.life-photo[data-photo-id="001"] .life-photo-media img{object-position:50% 32%;filter:grayscale(1) contrast(1.32)}
+.life-photo[data-photo-id="001"][data-offset="0"] .life-photo-number{left:auto;right:9px}
+.portrait-proof{overflow:hidden}
+.portrait-proof img{filter:grayscale(1) contrast(1.48)}
+.portrait-proof[id$="cultural-researcher"] img{transform:scale(1.65);transform-origin:55% 18%}
+.portrait-proof[id$="art-educator"] img{transform:scale(2.65);transform-origin:81% 18%}
+.portrait-proof[id$="visual-designer"] img{transform:scale(2.8);transform-origin:36% 21%}
 </style>
