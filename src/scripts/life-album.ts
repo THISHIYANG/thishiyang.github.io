@@ -6,7 +6,7 @@ if (album) {
   const cards = [...album.querySelectorAll<HTMLButtonElement>('[data-life-photo]')];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const mod = (n:number) => (n % photos.length + photos.length) % photos.length;
-  let current = 0;
+  let current = 3;
   let moving = false;
   let queued = 0;
   let queuedFocus = false;
@@ -17,7 +17,7 @@ if (album) {
   function content(card:HTMLButtonElement, index:number) {
     const photo=photos[mod(index)];
     card.dataset.photoId=photo.id;
-    card.querySelector('.life-photo-number')!.textContent=photo.id+" "+photo.alt;
+    card.querySelector('.life-photo-number')!.textContent=photo.id;
     card.setAttribute('aria-label',photo.alt || `Photo ${photo.id}`);
     const img=card.querySelector('img')!;
     img.hidden=!photo.image;img.alt=photo.alt;
@@ -65,7 +65,8 @@ if (album) {
     content(card,indices.get(card)!);
     card.addEventListener('click',()=>{
       const offset=indices.get(card)!-current;
-      if(!offset) album!.dispatchEvent(new CustomEvent('practice-open',{detail:mod(current)}));
+      const url=photos[mod(current)].playUrl;
+      if (!offset && url && /^https?:\/\//i.test(url)) window.open(url,'_blank','noopener,noreferrer');
       if(offset){queued=offset-Math.sign(offset);advance(Math.sign(offset));}
     });
   });

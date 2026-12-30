@@ -1,83 +1,10 @@
 ---
 import { life } from '../../content/life';
 ---
-<div class="happy-tabs life-album world-object" data-life-album data-photos={JSON.stringify(life)} role="region" aria-roledescription="carousel" aria-label="Practice. Scroll or use up and down arrow keys to browse.">
+<div class="life-album world-object" data-life-album data-photos={JSON.stringify(life)} role="region" aria-roledescription="carousel" aria-label="Life album. Scroll or use up and down arrow keys to browse.">
 <div class="life-space">
 {Array.from({length:9},(_,slot) => <button type="button" class="life-photo" data-life-photo data-slot={slot} tabindex="-1" aria-pressed="false"><span class="life-photo-media"><img alt="" hidden /></span><span class="life-photo-number"></span></button>)}
 </div>
 <span class="sr-only" data-life-status aria-live="polite"></span>
 </div>
 <script>import '../../scripts/life-album';</script>
-<script is:inline>
-(()=>{
-const groups=[["Games",[["Pseudo-Human Test","Social deduction · 3–12 players","How do you recognise an impostor who can imitate human emotions? In this party game, players improvise answers and judge one another’s behaviour. I designed the jury and team modes and coordinated production and crowdfunding. See how playtests shaped the rules, card layouts and final boxed edition.",4,15,0],["Astra Nexus","Narrative puzzle · 2026","A routine repair aboard a space station draws you into an investigation of the solar storm of 2103. I built the terminal in Godot so that players could compare conversations with maintenance records and follow discrepancies at their own pace.",16,28,1],["Toyduet","Puzzle game · 2026","Two marbles meet on an island made of paper and old toys. Each toy card changes how they travel. As you plan a route for the pair, their story unfolds through encounters, separation, waiting and forgetting.",29,36,2]]],["Illustration",[["Now, Buddha","Acrylic mural · London, 2022","How might Buddhist ideas take shape on a wall people pass every day? I carried a black line across a 3.6 × 2.2 metre field of pink and red at Camberwell College of Arts. These boards follow the piece from sketches to installation and its appearance in the college’s online showcase.",70,74],["Scenes in red","Narrative illustration","A figure in red moves from an open landscape to a tall, narrow interior. Follow the colour through the sequence and notice how much space surrounds the figure in each scene.",92,94]]],["Animation",[["From pose to performance","Character studies · Still images","A lifted foot or a shift in balance can suggest the next frame. These drawings explore how a character carries weight, turns and holds a pose. My training in character animation at GOBELINS Paris in 2023 also explored acting through movement.",90,91],["Toyduet in motion","Trailer & walkthrough","Watch how the marbles gather speed and change direction. The trailer introduces the island, while the walkthrough gives each move time to play out.",35,36,2]]],["Visual Experiments",[["Colour and surface","3D studies · 2020–24","I revisited the same forms under different lighting and colour treatments. Compare the edges in the yellow and red studies with the softer shapes in the pastel variations.",81,85],["Graphic studies","Drawing, colour & composition","These pages move between landscapes, isolated objects and dense graphic compositions. I used shifts in scale and colour to see where the eye would land first.",95,97]]],["Objects",[["Sculpting in 3D","Digital objects · 2020–24","A collection of digital sculpts, from branching organic forms to creature studies. Paired views show how a change of angle can turn a surface detail into the defining feature of a silhouette.",75,80],["Inside the box","Pseudo-Human Test · Tabletop design","The rules have to work in someone’s hands. These boards follow the cards and printed components into the finished box, then out to the players who tried the game.",11,15,0]]],["Interactive",[["The maintenance terminal","Astra Nexus · Interface design","The terminal is both a workbench and an archive. Follow the route from a repair request to a record search, then compare the early flow diagrams with the windows and controls in the playable build.",19,28,1],["Two marbles, one route","Toyduet · Puzzle design","Start with the two marbles and work backwards from their destinations. The diagrams show how toy abilities combine and how the order of moves changes the route through a level.",31,36,2]]],["Character Design",[["Hainuo","Hero concept · 2022","A character design study for Honor of Kings. I tested silhouettes in small sketches before developing costume, colour and weapon variations. The final sheets place the alternatives side by side.",37,49],["Claudius","Space Opera Cowboy · 2023–24","I explored how a frontier cowboy might fit into a space opera. The sketches test the balance between a broad hat, an uneven outline and the weight of a mechanical arm.",50,53],["Pansy","The Croupier of Memory · 2020–21","The layered petals of a pansy became the starting point for a croupier’s costume. I tried different proportions and colour combinations before drawing the final outfit from both sides.",54,58],["Sketchbook","Character sketches · 2019–26","Small studies of faces, gestures and proportions. Working in rows let me change one feature at a time and compare the personalities that emerged.",86,89],["Station crew","Astra Nexus · Portraits","These portraits appear inside the station terminal. Differences in hairstyle, expression and outline help players recognise the crew as they move between conversations and records.",24,24,1]]]], strips=[[4,4],[5,6],[7,7],[8,9],[10,10],[11,12],[13,13],[14,15],[16,18],[19,20],[21,23],[24,24],[25,26],[27,28],[29,30],[31,32],[33,34],[35,36],[37,37],[38,39],[40,40],[41,41],[42,43],[44,44],[45,46],[47,47],[48,49],[50,51],[52,53],[54,55],[56,56],[57,58],[70,71],[72,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,87],[88,89],[90,91],[92,92],[93,93],[94,94],[95,97]];
-const links=[
-[['Modian · Campaign','https://zhongchou.modian.com/item/137526.html'],['At the booth · Xiaohongshu','https://www.xiaohongshu.com/discovery/item/68aaaf7d000000001d036e41'],...['BV162eczzETZ','BV1mr2MBJECZ','BV1JswYeXEq2','BV1aWRwYqEWN','BV14M9mYHELL'].map((v,i)=>[['Play session I','Play session II','Hangzai · Playtest','Tabletop RPG group · EP 1','Board Game Saturday · S18 E12'][i]+' · Bilibili','https://www.bilibili.com/video/'+v])],
-[['TapTap · Astra Nexus','https://tap.cn/lgAWprEg6']],
-[['Play on itch.io','https://thishi.itch.io/toyduet'],['Trailer · YouTube','https://youtu.be/j6s_zdUJwEg'],['Walkthrough · YouTube','https://youtu.be/-stoYkh4wLw']]];
-function add(parent,tag,label='',fn){
- const e=document.createElement(tag);e.textContent=label;
- if(fn)e.onclick=fn;parent.append(e);return e
-}
-const tabs=document.querySelector('.happy-tabs'),panel=add(document.body,'aside');
-panel.id='happy-reader';panel.hidden=true;panel.tabIndex=0;panel.lang='en';
-const cards=[...tabs.querySelectorAll('[data-life-photo]')];
-cards.forEach(b=>b.setAttribute('aria-controls',panel.id));
-tabs.addEventListener('practice-open',e=>openGroup(e.detail));
-const front=()=>tabs.querySelector('[data-offset="0"]');
-function closePanel(){panel.hidden=true;panel.replaceChildren();cards.forEach(b=>b.setAttribute('aria-expanded','false'))}
-closePanel();
-function openGroup(g,j=-1){
- closePanel();panel.hidden=false;front().setAttribute('aria-expanded','true');
- const [name,list]=groups[g];panel.setAttribute('aria-label',name);
- const bar=add(panel,'header');
- add(bar,'button',j<0?'← ALL PRACTICE':'← '+name.toUpperCase(),()=>{if(j>=0)openGroup(g);else{closePanel();front().focus({preventScroll:true})}});
- add(bar,'button','CLOSE ×',()=>{closePanel();front().focus({preventScroll:true})});
- if(j<0){
- add(panel,'h2',name);
- list.forEach(([title,meta,,s,t],i)=>{
- const row=add(panel,'button','',()=>openGroup(g,i));row.className='hp-row';
- const pic=add(row,'img');pic.alt='';pic.src='/happy/'+strips.filter(([a,b])=>a>=s&&b<=t).at(-1).join('-')+'.webp';
- const box=add(row,'span');add(box,'strong',title);add(box,'small',meta);add(row,'span','↗');
- });
- }else{
- const [title,meta,body,s,t,k]=list[j];
- add(panel,'h2',title);add(panel,'small',meta);add(panel,'p',body);
- for(const [label,url] of links[k]||[]){const a=add(panel,'a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
- add(panel,'small','SELECT AN IMAGE TO ZOOM');
- strips.filter(([a,b])=>a>=s&&b<=t).forEach(([a,b])=>{
- const frame=add(panel,'div');frame.className='hp-frame';
- const btn=add(frame,'button','',()=>{const on=frame.classList.toggle('hp-zoom');btn.setAttribute('aria-pressed',String(on))});
- const img=add(btn,'img');img.src='/happy/'+a+'-'+b+'.webp';img.alt=title+' · '+meta+' · '+(a===b?a:a+'–'+b);img.loading='lazy';img.style.aspectRatio='16 / '+(9*(b-a+1));img.onload=()=>img.style.aspectRatio='auto';
- });
- add(panel,'button','← Back to '+name,()=>openGroup(g));
- }
- panel.scrollTop=0;panel.focus({preventScroll:true});
-}
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.happy-tabs,#happy-reader'))closePanel()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
-for(const evt of ['thishi:language','thishi:freeze','thishi:scene-ready'])document.addEventListener(evt,closePanel);
-})();
-</script>
-<style is:global>
-.happy-tabs .life-photo-number{font-size:10px;white-space:nowrap;letter-spacing:-.25px}
-#happy-reader button{font:13px/1.4 monospace;text-align:left;background:none;color:inherit;border:0;padding:0;cursor:pointer}
-#happy-reader{position:fixed;inset:max(110px,8.6vh) max(14px,.8vw) 7.5vh auto;width:max(36.7vw,365px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--paper,#fff);color:var(--ink,#111);border-left:1px solid;padding:0 clamp(16px,1.5vw,34px) 36px;z-index:16;font:16px/1.6 Arial,sans-serif;overflow-wrap:anywhere;outline:none;box-sizing:border-box}
-#happy-reader header{position:sticky;top:0;display:flex;justify-content:space-between;border-bottom:1px solid;background:var(--paper,#fff);padding:12px 0;z-index:1}
-#happy-reader h2{font:400 clamp(30px,3vw,60px)/1.05 Arial;letter-spacing:-.045em;margin:24px 0 16px}
-#happy-reader .hp-row{display:grid;grid-template-columns:27% 1fr auto;align-items:center;gap:14px;border-top:1px solid #aaa;width:100%;padding:14px 0}
-#happy-reader .hp-row:hover{background:#eee}
-#happy-reader .hp-row img{width:100%;aspect-ratio:1.4;object-fit:cover;object-position:bottom}
-#happy-reader strong{font:500 21px/1.1 Arial}
-#happy-reader small{display:block;font:12px/1.5 monospace;margin:7px 0}
-#happy-reader p{margin:14px 0}
-#happy-reader a{display:block;color:inherit;text-decoration:underline;font-size:14px;margin:6px 0}
-#happy-reader a+small{margin-top:22px}
-.hp-frame{overflow:auto;margin:10px 0;scrollbar-width:thin}
-#happy-reader .hp-frame button,#happy-reader .hp-frame img{display:block;width:100%;max-width:none;cursor:zoom-in}
-#happy-reader .hp-zoom button{width:1350px}
-#happy-reader .hp-zoom img{cursor:zoom-out}
-@media(max-width:959px){#happy-reader{width:calc(100vw - 32px);right:16px;bottom:24px;border:1px solid}}
-@media(min-width:960px){body:has(#happy-reader:not([hidden])) .hero-anchor{left:31vw}body:has(#happy-reader:not([hidden])) .letter{font-size:min(10vw,148px)}body:has(#happy-reader:not([hidden])) #copy-life{left:auto;right:0}}
-@media(max-height:850px){.hero-letter:has([data-world='life']) [data-detail-note]{font-size:20px;line-height:1.1}}
-</style>
