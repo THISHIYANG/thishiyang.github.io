@@ -1,2 +1,2 @@
 export interface LifePhoto { id: string; image: string | null; alt: string; date: string | null; place: string | null; playUrl?: string }
-export const life: LifePhoto[] = Array.from({length:6},(_,i)=>({id:String(i+1).padStart(3,'0'),image:i===0?"/practice/toyduet/cover.webp":i===1?"/practice/illustration/i7.webp":null,alt:['Game','Illustration','MOTION','Visual Experiments','Interactive','Character Design'][i],date:null,place:null}));
+export const life: LifePhoto[] = Array.from({length:6},(_,i)=>({id:String(i+1).padStart(3,'0'),image:i===0?"/practice/toyduet/cover.webp":i===1?"/practice/illustration/i7.webp":i===4?"/practice/showcase/ar.jpg":null,alt:['Game','Illustration','MOTION','Visual Experiments','Interactive','Character Design'][i],date:null,place:null}));

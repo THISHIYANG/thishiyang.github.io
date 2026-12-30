@@ -25,27 +25,28 @@ if (album) {
   }
   entries.forEach((entry,i)=>entry.onclick=()=>{active=i;project(true);back.focus({preventScroll:true})});
   back.onclick=()=>{project(false);entries[active].focus({preventScroll:true})};
-  panel.querySelectorAll<HTMLButtonElement>('article button,[data-illustration] button').forEach(btn=>btn.onclick=()=>{
+  panel.querySelectorAll<HTMLButtonElement>('article button,[data-illustration] button,[data-extra] button').forEach(btn=>btn.onclick=()=>{
     const src=btn.querySelector('img')!,img=viewer.querySelector('img')!;
     img.src=src.src;img.alt=src.alt;viewer.showModal();
   });
   viewer.onclick=()=>viewer.close();
   const illustration=panel.querySelector<HTMLElement>('[data-illustration]')!;
   const motion=panel.querySelector<HTMLElement>('[data-motion]')!;
+  const extra=panel.querySelectorAll<HTMLElement>('[data-extra]');
   const clips=motion.querySelectorAll('video');
   clips.forEach(clip=>clip.addEventListener('play',()=>clips.forEach(other=>{if(other!==clip)other.pause()})));
   function closeGame(){
     if(panel.hidden)return;
     viewer.close();panel.hidden=true;project(false);
     clips.forEach(clip=>clip.pause());
-    motion.hidden=illustration.hidden=true;
+    motion.hidden=illustration.hidden=true;extra.forEach(el=>el.hidden=true);
   }
   function showShelf(i:number){
     closeGame();
     const label=photos[i].alt.toUpperCase();
     panel.setAttribute('aria-label',label);
     panel.querySelector<HTMLElement>('[data-label]')!.textContent='HAPPY (PRACTICE) / '+label;
-    index.hidden=i!==0;illustration.hidden=i!==1;motion.hidden=i!==2;
+    index.hidden=i!==0;illustration.hidden=i!==1;motion.hidden=i!==2;extra.forEach((el,n)=>el.hidden=i!==n+3);
     if(i===2)clips.forEach(clip=>{
       if(!clip.hasAttribute('src')){clip.preload='metadata';clip.src=clip.dataset.clip!+'#t=0.1'}
     });
@@ -118,7 +119,7 @@ if (album) {
     content(card,indices.get(card)!);
     card.addEventListener('click',()=>{
       const offset=indices.get(card)!-current;
-      if(!offset && mod(current)<3){showShelf(mod(current));return}
+      if(!offset){showShelf(mod(current));return}
       const url=photos[mod(current)].playUrl;
       if (!offset && url && /^https?:\/\//i.test(url)) window.open(url,'_blank','noopener,noreferrer');
       if(offset){queued=offset-Math.sign(offset);advance(Math.sign(offset));}
