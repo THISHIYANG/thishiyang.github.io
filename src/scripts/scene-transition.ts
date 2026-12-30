@@ -34,6 +34,12 @@ export function setupScenes() {
   }
   function reveal(scene:Scene|undefined,focus=true) {
     experience.dataset.scene=scene?.id??'home';home.hidden=!!scene;shell.hidden=!scene;
+    translateScene(scene);
+    document.title='this is ishi.';
+    document.dispatchEvent(new CustomEvent('thishi:scene-ready',{detail:{scene:scene?.id??'home'}}));
+    if(focus)(scene?heading:document.querySelector<HTMLElement>('#main'))?.focus({preventScroll:true});
+  }
+  function translateScene(scene:Scene|undefined){
     const zh=root.lang==='zh-CN';
     if(scene){
       shell.querySelector('[data-scene-number]')!.textContent=scene.number;
@@ -45,9 +51,6 @@ export function setupScenes() {
       const world=worlds.find(item=>item.id===button.dataset.homeWorld)!;
       button.setAttribute('aria-label',zh?world.zh:world.en);
     });
-    document.title='this is ishi.';
-    document.dispatchEvent(new CustomEvent('thishi:scene-ready',{detail:{scene:scene?.id??'home'}}));
-    if(focus)(scene?heading:document.querySelector<HTMLElement>('#main'))?.focus({preventScroll:true});
   }
   function commit(scene:Scene|undefined){current=scene;history.pushState(null,'',scene?.path??'/');window.scrollTo({top:0,behavior:'instant'});}
   function sourceFor(scene:Scene){
@@ -144,6 +147,6 @@ export function setupScenes() {
   document.addEventListener('keydown',event=>{if(busy && event.key!=='Escape'){event.preventDefault();event.stopImmediatePropagation();}},true);
   document.addEventListener('wheel',event=>{if(busy){event.preventDefault();event.stopImmediatePropagation();}},{capture:true,passive:false});
   window.addEventListener('popstate',()=>{generation++;cleanup();current=sceneAt(location.pathname);reveal(current);});
-  document.addEventListener('thishi:language',()=>reveal(current,false));
+  document.addEventListener('thishi:language',()=>translateScene(current));
   reveal(current,false);
 }

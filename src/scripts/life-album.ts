@@ -53,13 +53,20 @@ if (album) {
     panel.hidden=false;panel.scrollTop=0;panel.focus({preventScroll:true});
   }
   panel.querySelector<HTMLButtonElement>('[data-close]')!.onclick=()=>{closeGame();cards.find(c=>c.dataset.offset==='0')?.focus({preventScroll:true})};
-  document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#game-index,[data-life-album]'))closeGame()});
+  document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#game-index,[data-life-album],.language-control'))closeGame()});
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
     if(viewer.open){e.stopImmediatePropagation();e.preventDefault();viewer.close()}
     else if(!panel.hidden&&!back.hidden){e.stopImmediatePropagation();back.click()}
     else closeGame()
   },true);
-  for(const evt of ['thishi:language','thishi:freeze','thishi:scene-ready'])document.addEventListener(evt,closeGame);
+  document.addEventListener('thishi:language',()=>{
+    const zh=document.documentElement.lang.startsWith('zh');
+    const close=panel.querySelector<HTMLButtonElement>('[data-close]')!;
+    close.textContent=zh?'关闭 ×':'CLOSE ×';
+    close.setAttribute('aria-label',zh?'关闭窗口':'Close panel');
+    back.textContent=zh?'← 游戏':'← GAME';
+  });
+  for(const evt of ['thishi:freeze','thishi:scene-ready'])document.addEventListener(evt,closeGame);
   let moving = false;
   let queued = 0;
   let queuedFocus = false;
@@ -110,7 +117,7 @@ if (album) {
   function advance(step:number, focus=false) {
     if (document.documentElement.hasAttribute('data-transition')) return;
     if(moving){queuedFocus=focus;queued=Math.max(-7,Math.min(7,queued+step));return;}
-    closeGame();current+=step;moving=true;paint();
+    current+=step;moving=true;paint();
     if(focus) cards.find(card=>indices.get(card)===current)?.focus({preventScroll:true});
     clearTimeout(finishTimer);
     finishTimer=setTimeout(finish,reduced.matches?0:380);

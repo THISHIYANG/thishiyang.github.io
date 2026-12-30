@@ -12,6 +12,12 @@ const books = [
 ];
 const labels=['P1ONEER','PERSONAL STUDY','GAME DEVLOG'];
 let group=0, item=-1, page=1, startX=0, token=0;
+const translations=new Map<string,[string,string]>();
+function copy(en:string,zh:string){
+ const pair:[string,string]=[en,zh];
+ translations.set(en,pair);translations.set(zh,pair);
+ return pair[Number(document.documentElement.lang.startsWith('zh'))];
+}
 function el(tag:string,value=''){
  const x=document.createElement(tag);
  x.textContent=value;
@@ -33,18 +39,18 @@ function show(g:number,index=-1){
  dismissArchive();
  const generation=token;
  group=g; item=index;
- const zh=document.documentElement.lang.startsWith('zh');
+
  const titles=books[g];
  shelf.hidden=false;
  drawers[g].setAttribute('aria-expanded','true');
  const title=labels[g];
  shelf.setAttribute('aria-label',title);
  const bar=el('header');
- bar.append(index<0?el('span','I WILL / ARCHIVE'):action(zh?'← 返回目录':'← CONTENTS',()=>show(g)),action(zh?'关闭 ×':'CLOSE ×',dismissArchive));
+ bar.append(index<0?el('span','I WILL / ARCHIVE'):action(copy('← CONTENTS','← 返回目录'),()=>show(g)),action(copy('CLOSE ×','关闭 ×'),dismissArchive));
  shelf.append(bar);
  const name=g===0?'P1ONEER':g===1?'回到2000，从模拟人生开始模拟真实':'星群 ASTRA NEXUS';
  shelf.append(el('small',g===1?'PERSONAL STUDY / READING GAME STUDIES 001':g===2?'GAME DEVLOG':'THISHI / EDITORIAL SERIES'),el('h2',name));
- if(!g)shelf.append(el('p',zh?'一本像唱片一样分为两面的视觉杂志。A 面走近艺术与文化中的先锋人物，B 面从游戏与互动的角度重读他们的作品。':'A visual magazine in two sides. Side A introduces a pioneer in art and culture. Side B revisits their work through play.'));
+ if(!g)shelf.append(el('p',copy('A visual magazine in two sides. Side A introduces a pioneer in art and culture. Side B revisits their work through play.','一本像唱片一样分为两面的视觉杂志。A 面走近艺术与文化中的先锋人物，B 面从游戏与互动的角度重读他们的作品。')));
  if(index<0){
   titles.forEach((t,i)=>{
    const b=action((g===2?t.replace(/^GAME /,''):t)+'  →',()=>show(g,i));
@@ -84,8 +90,8 @@ function show(g:number,index=-1){
     if(token!==generation)return;
     article.innerHTML=html;
     article.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
-    shelf.append(action(zh?'← 返回目录':'← CONTENTS',()=>show(g)));
-    if(index+1<titles.length)shelf.append(action(zh?'下一篇 →':'NEXT →',()=>show(g,index+1)));
+    shelf.append(action(copy('← CONTENTS','← 返回目录'),()=>show(g)));
+    if(index+1<titles.length)shelf.append(action(copy('NEXT →','下一篇 →'),()=>show(g,index+1)));
    }).catch(()=>{article.replaceChildren(action('Retry',()=>show(g,index)))});
   }
  }
@@ -104,8 +110,14 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();shelf.querySelectorAll('nav button')[e.key==='ArrowRight'?1:0]?.dispatchEvent(new MouseEvent('click'));
  }
 });
-document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#archive-reader,[data-archive-drawer]'))dismissArchive()});
-document.addEventListener('thishi:language',dismissArchive);
+document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#archive-reader,[data-archive-drawer],.language-control'))dismissArchive()});
+document.addEventListener('thishi:language',()=>{
+ const zh=document.documentElement.lang.startsWith('zh');
+ shelf.querySelectorAll('header button,:scope > button,:scope > p').forEach(node=>{
+   const pair=translations.get(node.textContent??'');
+   if(pair)node.textContent=pair[Number(zh)];
+ });
+});
 document.addEventListener('thishi:freeze',dismissArchive);
 export const readingArchive=()=>!shelf.hidden;
 

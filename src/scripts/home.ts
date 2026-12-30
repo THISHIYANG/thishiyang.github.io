@@ -44,7 +44,9 @@ reader.tabIndex = 0;
 document.body.append(reader);
 const wide = matchMedia('(min-width: 960px)');
 const triggers = [...document.querySelectorAll<HTMLElement>('[data-identity]')];
+let translateProfile:(()=>void)|undefined;
 function closeProfile(){
+  translateProfile=undefined;
   reader.hidden = true;
   reader.replaceChildren();
   hero.removeAttribute('data-reading');
@@ -96,6 +98,22 @@ function openProfile(target:HTMLElement){
     if(row[4].length) section.append(photos);
     reader.append(section);
   }
+  translateProfile=()=>{
+    const l=document.documentElement.lang.startsWith('zh')?1:0;
+    triggers.forEach(t=>t.removeAttribute('data-reading'));
+    triggers[3*l+triggers.indexOf(target)%3]?.setAttribute('data-reading','');
+    header.querySelector('span')!.textContent=l?'杨逸石 / '+worlds[0].zh:'YISHI YANG / '+worlds[0].en;
+    close.textContent=l?'关闭 ×':'Close ×';
+    reader.setAttribute('aria-label',entry.title[l]);
+    reader.querySelector('h2')!.textContent=entry.title[l];
+    reader.querySelector('p')!.textContent=entry.intro[l];
+    reader.querySelectorAll('section').forEach((section,i)=>{
+      const row=entry.entries[i];
+      section.querySelector('h3')!.textContent=row[l];
+      section.querySelector('p')!.textContent=l?row[3]:row[2];
+    });
+    fitReader();
+  };
   reader.hidden=false;
   reader.scrollTop=0;
   fitReader();
@@ -143,7 +161,7 @@ buttons.forEach(button => {
     }
   });
   wrapper.addEventListener('focusout', event => {
-    if (readingPanel() || wrapper.contains(event.relatedTarget as Node) || reader.contains(event.relatedTarget as Node)) return;
+    if ((event.relatedTarget as Element|null)?.closest?.(".language-control") || readingPanel() || wrapper.contains(event.relatedTarget as Node) || reader.contains(event.relatedTarget as Node)) return;
     const world = button.dataset.world;
     if (focused === world) focused = null;
     if (selected === world) selected = null;
@@ -177,8 +195,8 @@ document.addEventListener('pointermove', event => {
       if (event.clientY >= glyph.bottom && event.clientY <= panel.bottom && event.clientX >= Math.min(glyph.left,panel.left)-8 && event.clientX <= Math.max(glyph.right,panel.right)+8) nearest = owner;
     }
   }
+  if (!nearest && shown) return;
   hovered = nearest?.dataset.world ?? null;
-  if (!nearest) selected = null;
   resetMovement();
   if (nearest && !reduced.matches) {
     const box = nearest.getBoundingClientRect();
@@ -228,7 +246,7 @@ for (const target of [...stations, ...document.querySelectorAll<HTMLElement>('[d
   });
 }
 document.addEventListener('pointerdown',event=>{
-  if(!(event.target as Element).closest('[data-identity],.journey-node')) {
+  if(!(event.target as Element).closest('[data-identity],.journey-node,.language-control')) {
     clearIdentity(); clearStation();
   }
 });
@@ -241,6 +259,11 @@ document.addEventListener('thishi:preview',event=>{
 document.querySelectorAll<HTMLButtonElement>('[data-language]').forEach(button => {
   button.addEventListener('click', () => {
     const language = button.dataset.language as Language;
+    const pane=document.querySelector<HTMLElement>('#game-index:not([hidden]),#creator-reader:not([hidden]),#archive-reader:not([hidden])');
+    const top=pane?.scrollTop??0;
+    const offset=(el:Element)=>el.getBoundingClientRect().top-pane!.getBoundingClientRect().top;
+    const anchor=top>0 && pane ? [...pane.querySelectorAll<HTMLElement>('section,article:not([hidden]) > *,[data-lang]:not([hidden])')].find(el=>el.offsetHeight && offset(el)+el.offsetHeight>45 && offset(el)<pane.clientHeight) : undefined;
+    const y=anchor?offset(anchor):0;
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
     document.querySelectorAll('[data-language]').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
     buttons.forEach((item,index) => {
@@ -251,8 +274,13 @@ document.querySelectorAll<HTMLButtonElement>('[data-language]').forEach(button =
       if(note) note.textContent = language === 'en' ? worlds[index].note : worlds[index].noteZh;
     });
     document.querySelectorAll<HTMLElement>('[data-lang]').forEach(item => { item.hidden = item.dataset.lang !== language; });
-    closeProfile(); clearIdentity();
+    translateProfile?.();
     document.dispatchEvent(new Event('thishi:language'));
+    if(pane){
+      const next=anchor?.hidden && anchor.matches('[data-lang]') ?
+        (language==='zh'?anchor.nextElementSibling:anchor.previousElementSibling):anchor;
+      pane.scrollTop=next?.getClientRects().length ? pane.scrollTop+offset(next)-y : top;
+    }
     const tagline = document.querySelector<HTMLElement>('.hero-tagline');
 
 if (tagline) {
