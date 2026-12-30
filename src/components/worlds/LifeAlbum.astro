@@ -1,10 +1,30 @@
 ---
 import { life } from '../../content/life';
 ---
-<div class="life-album world-object" data-life-album data-photos={JSON.stringify(life)} role="region" aria-roledescription="carousel" aria-label="Life album. Scroll or use up and down arrow keys to browse.">
+<div class="life-album world-object" data-life-album data-photos={JSON.stringify(life)} role="region" aria-roledescription="carousel" aria-label="Practice. Scroll or use up and down arrow keys to browse.">
 <div class="life-space">
 {Array.from({length:9},(_,slot) => <button type="button" class="life-photo" data-life-photo data-slot={slot} tabindex="-1" aria-pressed="false"><span class="life-photo-media"><img alt="" hidden /></span><span class="life-photo-number"></span></button>)}
 </div>
 <span class="sr-only" data-life-status aria-live="polite"></span>
 </div>
 <script>import '../../scripts/life-album';</script>
+
+<aside id="game-index" hidden aria-label="Game" tabindex="-1">
+  <header>HAPPY (PRACTICE) / GAME <button type="button" aria-label="Close game index">CLOSE ×</button></header>
+  <ol>
+    <li>Pseudo-Human Test <span>伪人测试</span></li>
+    <li>Astra Nexus <span>星群</span></li>
+    <li>Toyduet <span>玩具岛</span></li>
+  </ol>
+</aside>
+<style is:global>
+.life-album .life-photo-number{font-size:10px;white-space:nowrap;letter-spacing:-.25px}
+#game-index{position:fixed;inset:max(110px,8.6vh) max(14px,.8vw) 7.5vh auto;width:max(36.7vw,365px);box-sizing:border-box;overflow:auto;background:var(--paper,#fff);color:var(--ink,#111);border-left:1px solid;padding:0 clamp(16px,1.5vw,34px);z-index:16;outline:none}
+#game-index header,#game-index li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #aaa;padding:18px 0}
+#game-index header,#game-index span{font:13px/1.4 monospace;white-space:nowrap}
+#game-index button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#game-index ol{margin:0;padding:0}
+#game-index li{font:400 clamp(21px,1.8vw,36px)/1.15 Arial,sans-serif;letter-spacing:-.035em}
+@media(min-width:960px){body:has(#game-index:not([hidden])) .hero-anchor{left:31vw}body:has(#game-index:not([hidden])) .letter{font-size:min(10vw,148px)}body:has(#game-index:not([hidden])) #copy-life{left:auto;right:0}}
+@media(max-width:959px){#game-index{width:calc(100vw - 32px);right:16px;border:1px solid}}
+</style>

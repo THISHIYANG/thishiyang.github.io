@@ -6,7 +6,14 @@ if (album) {
   const cards = [...album.querySelectorAll<HTMLButtonElement>('[data-life-photo]')];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const mod = (n:number) => (n % photos.length + photos.length) % photos.length;
-  let current = 3;
+  let current = 0;
+  const panel=document.querySelector<HTMLElement>('#game-index')!;
+  document.body.append(panel);
+  function closeGame(){panel.hidden=true}
+  panel.querySelector('button')!.onclick=()=>{closeGame();cards.find(c=>c.dataset.offset==='0')?.focus({preventScroll:true})};
+  document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#game-index,[data-life-album]'))closeGame()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+  for(const evt of ['thishi:language','thishi:freeze','thishi:scene-ready'])document.addEventListener(evt,closeGame);
   let moving = false;
   let queued = 0;
   let queuedFocus = false;
@@ -17,7 +24,7 @@ if (album) {
   function content(card:HTMLButtonElement, index:number) {
     const photo=photos[mod(index)];
     card.dataset.photoId=photo.id;
-    card.querySelector('.life-photo-number')!.textContent=photo.id;
+    card.querySelector('.life-photo-number')!.textContent=photo.id+" "+photo.alt;
     card.setAttribute('aria-label',photo.alt || `Photo ${photo.id}`);
     const img=card.querySelector('img')!;
     img.hidden=!photo.image;img.alt=photo.alt;
@@ -56,7 +63,7 @@ if (album) {
   function advance(step:number, focus=false) {
     if (document.documentElement.hasAttribute('data-transition')) return;
     if(moving){queuedFocus=focus;queued=Math.max(-7,Math.min(7,queued+step));return;}
-    current+=step;moving=true;paint();
+    closeGame();current+=step;moving=true;paint();
     if(focus) cards.find(card=>indices.get(card)===current)?.focus({preventScroll:true});
     clearTimeout(finishTimer);
     finishTimer=setTimeout(finish,reduced.matches?0:380);
@@ -65,6 +72,7 @@ if (album) {
     content(card,indices.get(card)!);
     card.addEventListener('click',()=>{
       const offset=indices.get(card)!-current;
+      if(!offset && mod(current)===0){panel.hidden=false;panel.focus({preventScroll:true});return}
       const url=photos[mod(current)].playUrl;
       if (!offset && url && /^https?:\/\//i.test(url)) window.open(url,'_blank','noopener,noreferrer');
       if(offset){queued=offset-Math.sign(offset);advance(Math.sign(offset));}

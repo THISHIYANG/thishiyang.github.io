@@ -106,6 +106,7 @@ triggers.forEach(t=>t.addEventListener('keydown',e=>{
   }
 }));
 reader.addEventListener('wheel',e=>e.stopPropagation());
+function readingPanel(){return readingArchive() || !!document.querySelector('#game-index:not([hidden])')}
 function render(force = false) {
   if (document.documentElement.hasAttribute('data-transition') && !force) return;
   const active = desktop.matches && matchMedia('(hover:hover) and (pointer:fine)').matches ? focused ?? hovered ?? selected : focused ?? selected;
@@ -142,7 +143,7 @@ buttons.forEach(button => {
     }
   });
   wrapper.addEventListener('focusout', event => {
-    if (readingArchive() || wrapper.contains(event.relatedTarget as Node) || reader.contains(event.relatedTarget as Node)) return;
+    if (readingPanel() || wrapper.contains(event.relatedTarget as Node) || reader.contains(event.relatedTarget as Node)) return;
     const world = button.dataset.world;
     if (focused === world) focused = null;
     if (selected === world) selected = null;
@@ -155,7 +156,7 @@ buttons.forEach(button => {
 document.addEventListener('pointermove', event => {
   if (!desktop.matches || event.pointerType !== 'mouse' || document.documentElement.hasAttribute('data-transition') || document.querySelector<HTMLElement>('[data-home]')?.hidden) return;
   if (hero.inert) return;
-  if (readingArchive()) return;
+  if (readingPanel()) return;
   if (!reader.hidden && !(event.target as Element).closest('[data-world]')) return;
   focused = null;
   let nearest: HTMLButtonElement | undefined;
@@ -187,8 +188,8 @@ document.addEventListener('pointermove', event => {
   render();
 });
 function clearWorld() { selected = hovered = focused = null; resetMovement(); render(); }
-document.documentElement.addEventListener('pointerleave', event => { if(event.pointerType==='mouse'&&!readingArchive()) clearWorld(); });
-document.addEventListener('pointerdown', event => { if (!(event.target as Element).closest('[data-letter-world],.controls,#creator-reader,#archive-reader')) clearWorld(); });
+document.documentElement.addEventListener('pointerleave', event => { if(event.pointerType==='mouse'&&!readingPanel()) clearWorld(); });
+document.addEventListener('pointerdown', event => { if (!(event.target as Element).closest('[data-letter-world],.controls,#creator-reader,#archive-reader,#game-index')) clearWorld(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') clearWorld(); });
 reduced.addEventListener('change', resetMovement);
 
