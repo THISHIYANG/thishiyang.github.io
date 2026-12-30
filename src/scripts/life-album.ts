@@ -25,17 +25,37 @@ if (album) {
   }
   entries.forEach((entry,i)=>entry.onclick=()=>{active=i;project(true);back.focus({preventScroll:true})});
   back.onclick=()=>{project(false);entries[active].focus({preventScroll:true})};
-  panel.querySelectorAll<HTMLButtonElement>('article button').forEach(btn=>btn.onclick=()=>{
+  panel.querySelectorAll<HTMLButtonElement>('article button,[data-illustration] button').forEach(btn=>btn.onclick=()=>{
     const src=btn.querySelector('img')!,img=viewer.querySelector('img')!;
     img.src=src.src;img.alt=src.alt;viewer.showModal();
   });
   viewer.onclick=()=>viewer.close();
-  function closeGame(){viewer.close();panel.hidden=true;project(false)}
+  const illustration=panel.querySelector<HTMLElement>('[data-illustration]')!;
+  const motion=panel.querySelector<HTMLElement>('[data-motion]')!;
+  const clips=motion.querySelectorAll('video');
+  clips.forEach(clip=>clip.addEventListener('play',()=>clips.forEach(other=>{if(other!==clip)other.pause()})));
+  function closeGame(){
+    if(panel.hidden)return;
+    viewer.close();panel.hidden=true;project(false);
+    clips.forEach(clip=>clip.pause());
+    motion.hidden=illustration.hidden=true;
+  }
+  function showShelf(i:number){
+    closeGame();
+    const label=photos[i].alt.toUpperCase();
+    panel.setAttribute('aria-label',label);
+    panel.querySelector<HTMLElement>('[data-label]')!.textContent='HAPPY (PRACTICE) / '+label;
+    index.hidden=i!==0;illustration.hidden=i!==1;motion.hidden=i!==2;
+    if(i===2)clips.forEach(clip=>{
+      if(!clip.hasAttribute('src')){clip.preload='metadata';clip.src=clip.dataset.clip!+'#t=0.1'}
+    });
+    panel.hidden=false;panel.scrollTop=0;panel.focus({preventScroll:true});
+  }
   panel.querySelector<HTMLButtonElement>('[data-close]')!.onclick=()=>{closeGame();cards.find(c=>c.dataset.offset==='0')?.focus({preventScroll:true})};
   document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#game-index,[data-life-album]'))closeGame()});
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
     if(viewer.open){e.stopImmediatePropagation();e.preventDefault();viewer.close()}
-    else if(!panel.hidden&&index.hidden){e.stopImmediatePropagation();back.click()}
+    else if(!panel.hidden&&!back.hidden){e.stopImmediatePropagation();back.click()}
     else closeGame()
   },true);
   for(const evt of ['thishi:language','thishi:freeze','thishi:scene-ready'])document.addEventListener(evt,closeGame);
@@ -59,12 +79,13 @@ if (album) {
     cards.forEach(card=>{
       const offset=indices.get(card)!-current;
       const depth=Math.abs(offset);
+      const visible=offset>=-2 && offset<=3;
       card.dataset.offset=String(offset);
       card.style.transform=reduced.matches ? `translateY(${offset*30}px) scale(${depth ? .78 : 1})` : `translateY(${offset*32}px) translateZ(${-depth*70}px) rotateX(${Math.sign(offset)*Math.min(depth*12,30)}deg) scale(${1-depth*.07})`;
       card.style.zIndex=String(10-depth);
-      card.style.opacity=depth<=3?String(1-depth*.12):'0';
-      card.style.pointerEvents=depth<=3?'auto':'none';
-      card.setAttribute('aria-hidden',String(depth>3));
+      card.style.opacity=visible?String(1-depth*.12):'0';
+      card.style.pointerEvents=visible?'auto':'none';
+      card.setAttribute('aria-hidden',String(!visible));
       card.setAttribute('aria-pressed',String(offset===0));
       card.tabIndex=offset===0?0:-1;
     });
@@ -97,7 +118,7 @@ if (album) {
     content(card,indices.get(card)!);
     card.addEventListener('click',()=>{
       const offset=indices.get(card)!-current;
-      if(!offset && mod(current)===0){panel.hidden=false;panel.focus({preventScroll:true});return}
+      if(!offset && mod(current)<3){showShelf(mod(current));return}
       const url=photos[mod(current)].playUrl;
       if (!offset && url && /^https?:\/\//i.test(url)) window.open(url,'_blank','noopener,noreferrer');
       if(offset){queued=offset-Math.sign(offset);advance(Math.sign(offset));}

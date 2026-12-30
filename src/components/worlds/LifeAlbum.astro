@@ -147,6 +147,30 @@ import { life } from '../../content/life';
 <p>I designed and iterated part of the game's puzzle levels, transforming the properties of everyday toys, their trigger conditions, and spatial relationships into logical challenges. By combining the abilities of both characters, I explored new interactions between objects and developed the underlying logic of each puzzle.</p>
 <p>Built around the dual-character mechanics of a glass marble and folded paper, TOYDUET combines toy-inspired mechanisms with spatial puzzles to create an experience centered on observation, experimentation, and combination. The project is presented through its key visual, environment renders, gameplay walkthrough, trailer, and itch.io page.</p></details>
 </article>
+<section hidden data-illustration aria-label="Illustration">
+<div class="ph-grid">
+<button type="button"><img loading="lazy" alt="Musicians and flowing ribbons" src="/practice/illustration/i1.webp"/></button>
+<button type="button"><img loading="lazy" alt="Violet cliffs" src="/practice/illustration/i2.webp"/></button>
+<button type="button"><img loading="lazy" alt="Woodland in green" src="/practice/illustration/i3.webp"/></button>
+<button type="button"><img loading="lazy" alt="Blue sculptural study" src="/practice/illustration/i4.webp"/></button>
+<button type="button"><img loading="lazy" alt="Two segmented figures" src="/practice/illustration/i5.webp"/></button>
+<button type="button"><img loading="lazy" alt="Green Striped" src="/practice/illustration/i6.webp"/></button>
+<button type="button"><img loading="lazy" alt="Black and white graphic panels" src="/practice/illustration/i7.webp"/></button>
+<button type="button"><img loading="lazy" alt="Costume in magenta and green" src="/practice/illustration/i8.webp"/></button>
+<button type="button"><img loading="lazy" alt="Costume line drawing" src="/practice/illustration/i9.webp"/></button>
+<button type="button"><img loading="lazy" alt="Two hanging prints" src="/practice/illustration/i10.webp"/></button>
+<button type="button"><img loading="lazy" alt="Pink and black linework" src="/practice/illustration/i11.webp"/></button>
+<button type="button"><img loading="lazy" alt="Mural installation" src="/practice/illustration/i12.webp"/></button>
+</div></section>
+<section hidden data-motion aria-label="Motion">
+<video controls playsinline preload="none" style="aspect-ratio:1/1" aria-label="Motion 1" data-clip="/practice/motion/1.mp4"></video>
+<video controls playsinline preload="none" style="aspect-ratio:9/16" aria-label="Motion 2" data-clip="/practice/motion/2.mp4"></video>
+<video controls playsinline preload="none" style="aspect-ratio:1/1" aria-label="Motion 3" data-clip="/practice/motion/3.mp4"></video>
+<video controls playsinline preload="none" style="aspect-ratio:16/9" aria-label="Motion 4" data-clip="/practice/motion/4.mp4"></video>
+<video controls playsinline preload="none" style="aspect-ratio:854/480" aria-label="Motion 5" data-clip="/practice/motion/5.mp4"></video>
+<video controls playsinline preload="none" style="aspect-ratio:16/9" aria-label="Motion 6" data-clip="/practice/motion/6.mp4"></video>
+<video controls playsinline preload="none" style="aspect-ratio:1388/720" aria-label="Motion 7" data-clip="/practice/motion/7.mp4"></video>
+</section>
 <dialog aria-label="Image viewer"><button type="button" aria-label="Close image"><img alt=""/></button></dialog>
 </aside>
 <style is:global>
@@ -194,4 +218,8 @@ import { life } from '../../content/life';
 .portrait-proof[id$="cultural-researcher"] img{transform:scale(1.65);transform-origin:55% 18%}
 .portrait-proof[id$="art-educator"] img{transform:scale(2.65);transform-origin:81% 18%}
 .portrait-proof[id$="visual-designer"] img{transform:scale(2.8);transform-origin:36% 21%}
+.life-photo[data-photo-id="002"] .life-photo-media img{object-position:50% 35%;filter:contrast(1.15)}
+#game-index [data-motion] video{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;background:#111;margin:16px auto}
+#game-index [data-illustration] .ph-grid{gap:16px}
+#game-index [data-illustration] img{max-width:100%;width:auto;margin:auto}
 </style>
