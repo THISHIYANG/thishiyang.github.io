@@ -7,7 +7,10 @@ const hashes=[
 '134d07beeee33f43e8541a2136b2e0424e29b475e6a41353a5213904bba96e0f',
 'd14601c845f8f0bfab8a673efc36b685892bd5226cc4b54913be4a5938d6df8e',
 '45224c518f5a2b1100beeafbefbe73887e1c0cf23f5c292126df4b5345d879f2',
-'4c3c0a50c4faa6ff7adc5c82cc53d93942ee05ff2d4b2e722eb7f54bfbacdd06'];
+'4c3c0a50c4faa6ff7adc5c82cc53d93942ee05ff2d4b2e722eb7f54bfbacdd06',
+'45e97b8b213f12bcec4bc80062c8ec02d09cb15b72d236866d83c38f2420ef60',
+'428e4041e674cf384780c061d1fa7c1752c4c9d03ae636dc530a9af7d444e33b',
+'93e2aa8193cef05328dc997aa4bb375274902063a47befbce06d83efb327ad91'];
 export const prerender=true;
 export function getStaticPaths(){return hashes.map((_,i)=>({params:{clip:String(i+1)}}))}
 export function GET({params}){
