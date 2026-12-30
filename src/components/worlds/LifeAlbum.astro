@@ -10,12 +10,23 @@ import { life } from '../../content/life';
 <script>import '../../scripts/life-album';</script>
 
 <aside id="game-index" hidden aria-label="Game" tabindex="-1">
-  <header>HAPPY (PRACTICE) / GAME <button type="button" aria-label="Close game index">CLOSE ×</button></header>
+  <header><button type="button" data-back hidden>← GAME</button><span data-label>HAPPY (PRACTICE) / GAME</span> <button type="button" data-close aria-label="Close game index">CLOSE ×</button></header>
   <ol>
-    <li>Pseudo-Human Test <span>伪人测试</span></li>
+    <li><button type="button" data-game>Pseudo-Human Test <span>伪人测试 ↗</span></button></li>
     <li>Astra Nexus <span>星群</span></li>
     <li>Toyduet <span>玩具岛</span></li>
   </ol>
+<article hidden lang="en">
+    <h2>Pseudo-Human Test</h2>
+    <small>Social deduction · 3–12 players · 2024–25</small>
+    <p>Can you tell who’s human from a single answer? As players improvise, the judge listens for a slip that might give an impostor away.</p>
+    <div class="ph-grid">
+      {['Standard and deluxe boxes','Illustrated judge','Components laid out beside the box','Cards, tokens and score sheets','Deluxe edition compartments','Box and numbered cards','Two open boxes','Cards and scoring board','Box dividers','Back of the packaging','Card edges','Red and black artwork','Illustrated word cards','Deck and prompt card','Word cards in play','Number cards','Counters and score sheets'].map((alt,i)=>
+        <button type="button" aria-label={'Enlarge: '+alt}><img loading="lazy" src={'/practice/pseudo/'+(i+1)+([0,2,3].includes(i)?'.webp':'.png')} alt={alt}/></button>)}
+    </div>
+    <p>I designed the jury and team modes, wrote questions and led the crowdfunding campaign. Over 1,000 backers helped bring the game to print.</p>
+  </article>
+  <dialog aria-label="Image viewer"><button type="button" aria-label="Close image"><img alt=""/></button></dialog>
 </aside>
 <style is:global>
 .life-album .life-photo-number{font-size:10px;white-space:nowrap;letter-spacing:-.25px}
@@ -27,4 +38,19 @@ import { life } from '../../content/life';
 #game-index li{font:400 clamp(21px,1.8vw,36px)/1.15 Arial,sans-serif;letter-spacing:-.035em}
 @media(min-width:960px){body:has(#game-index:not([hidden])) .hero-anchor{left:31vw}body:has(#game-index:not([hidden])) .letter{font-size:min(10vw,148px)}body:has(#game-index:not([hidden])) #copy-life{left:auto;right:0}}
 @media(max-width:959px){#game-index{width:calc(100vw - 32px);right:16px;border:1px solid}}
+#game-index [hidden]{display:none!important}
+#game-index header{position:sticky;top:0;background:var(--paper,#fff);z-index:1}
+#game-index [data-game]{width:100%;display:flex;align-items:baseline;justify-content:space-between;text-align:left}
+#game-index [data-game]:hover,#game-index [data-back]:hover{text-decoration:underline}
+#game-index h2{font:400 clamp(26px,2.3vw,44px)/1.06 Arial;letter-spacing:-.045em;margin:18px 0 5px}
+#game-index small{font:12px monospace}
+#game-index p{font:14px/1.45 Arial;margin:12px 0 16px;max-width:64ch}
+#game-index .ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#game-index .ph-grid button{cursor:zoom-in;line-height:0}
+#game-index .ph-grid button:nth-child(-n+4),#game-index .ph-grid button:last-child{grid-column:1/-1}
+#game-index img{width:100%;height:auto;display:block}
+#game-index dialog{border:none;background:transparent;margin:auto;padding:0;max-width:94vw;max-height:92vh}
+#game-index dialog::backdrop{background:#101010e8}
+#game-index dialog button{cursor:zoom-out}
+#game-index dialog img{width:min(92vw,125vh,1400px);max-height:90vh;object-fit:contain}
 </style>

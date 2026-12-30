@@ -9,10 +9,29 @@ if (album) {
   let current = 0;
   const panel=document.querySelector<HTMLElement>('#game-index')!;
   document.body.append(panel);
-  function closeGame(){panel.hidden=true}
-  panel.querySelector('button')!.onclick=()=>{closeGame();cards.find(c=>c.dataset.offset==='0')?.focus({preventScroll:true})};
+  const index=panel.querySelector('ol')!, article=panel.querySelector('article')!;
+  const back=panel.querySelector<HTMLButtonElement>('[data-back]')!, entry=panel.querySelector<HTMLButtonElement>('[data-game]')!;
+  const viewer=panel.querySelector('dialog')!;
+  function project(on:boolean){
+    index.hidden=on;article.hidden=!on;back.hidden=!on;
+    panel.querySelector<HTMLElement>('[data-label]')!.hidden=on;
+    panel.scrollTop=0;
+  }
+  entry.onclick=()=>{project(true);back.focus({preventScroll:true})};
+  back.onclick=()=>{project(false);entry.focus({preventScroll:true})};
+  article.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+    const src=btn.querySelector('img')!,img=viewer.querySelector('img')!;
+    img.src=src.src;img.alt=src.alt;viewer.showModal();
+  });
+  viewer.onclick=()=>viewer.close();
+  function closeGame(){viewer.close();panel.hidden=true;project(false)}
+  panel.querySelector<HTMLButtonElement>('[data-close]')!.onclick=()=>{closeGame();cards.find(c=>c.dataset.offset==='0')?.focus({preventScroll:true})};
   document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#game-index,[data-life-album]'))closeGame()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+    if(viewer.open){e.stopImmediatePropagation();e.preventDefault();viewer.close()}
+    else if(!panel.hidden&&!article.hidden){e.stopImmediatePropagation();back.click()}
+    else closeGame()
+  },true);
   for(const evt of ['thishi:language','thishi:freeze','thishi:scene-ready'])document.addEventListener(evt,closeGame);
   let moving = false;
   let queued = 0;
