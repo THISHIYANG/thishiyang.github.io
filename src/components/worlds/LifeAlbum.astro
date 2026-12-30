@@ -13,7 +13,7 @@ import { life } from '../../content/life';
   <header><button type="button" data-back hidden>← GAME</button><span data-label>HAPPY (PRACTICE) / GAME</span> <button type="button" data-close aria-label="Close game index">CLOSE ×</button></header>
   <ol>
     <li><button type="button" data-game>Pseudo-Human Test <span>伪人测试 ↗</span></button></li>
-    <li>Astra Nexus <span>星群</span></li>
+    <li><button type="button" data-game>Astra Nexus <span>星群 ↗</span></button></li>
     <li>Toyduet <span>玩具岛</span></li>
   </ol>
 <article hidden>
@@ -78,7 +78,41 @@ import { life } from '../../content/life';
 <p data-lang="en" lang="en"  class="line-25">After its release, Pseudo-Human Test gradually attracted the attention of board game enthusiasts, content creators and a wider audience. Creators in board gaming and entertainment bought the game independently, played it and shared videos, bringing it into a wider range of social settings. The Xiaochao Yuanzhang team bought the game and made a playthrough video without a commercial invitation. That video alone received more than 10 million views. As different groups shared the game organically, more people saw how players deduced identities, improvised answers and interacted as a group.</p>
 <p data-lang="zh" lang="zh" hidden class="line-25">《伪人测试》正式发行后，逐渐获得桌游爱好者、内容创作者及大众玩家的关注。多位桌游领域与娱乐领域的创作者通过自主购买、试玩和视频分享，将游戏带入了更多元的社交娱乐场景。其中，小潮院长团队在未经商业合作邀请的情况下自主购买并制作试玩视频，相关单条视频播放量超过 1,000 万次。来自不同玩家群体的自然传播，使游戏的身份推理、即兴表达与多人互动体验获得了更广泛的展示。</p>
 </article>
-  <dialog aria-label="Image viewer"><button type="button" aria-label="Close image"><img alt=""/></button></dialog>
+  <article hidden lang="en" id="astra">
+<h2>ASTRA NEXUS</h2>
+<small>2026.09 - 2026.10</small>
+<video controls playsinline preload="none" poster="/practice/astra/menu.webp" src="/practice/astra/trailer.mp4" aria-label="Astra Nexus trailer"></video>
+<a href="https://www.taptap.cn/app/979989" target="_blank" rel="noopener noreferrer">TapTap ↗</a>
+<p class="line-2">Project Lead / Game Design / System &amp; Interaction Design / UI &amp; Visual Development / Godot Implementation</p>
+<p>ASTRA NEXUS (K-3089) is a sci-fi narrative puzzle game built around the theme of Emergence. Players take the role of a space-station maintenance engineer. Beginning with routine repair assignments, they search terminal records, interact with crew members, and cross-reference archives to uncover hidden clues and investigate the truth behind a 2103 solar-storm incident. Through a desktop-inspired interface, routine maintenance gradually becomes an investigation driven by player curiosity.</p><p>Led a two-person development team. Designed core gameplay, mission flow, terminal interactions, and information architecture; created UI and visual assets, implemented gameplay features in Godot, and coordinated production planning, testing, integration, and final submission.</p>
+<div class="ph-grid">
+<button type="button"><img src="/practice/astra/terminal.webp" alt="Astra Nexus · Repair terminal" loading="lazy"/></button>
+<button type="button"><img src="/practice/astra/menu.webp" alt="Astra Nexus · Main menu" loading="lazy"/></button>
+<button type="button"><img src="/practice/astra/1.webp" alt="Astra Nexus · Evidence network" loading="lazy"/></button>
+<button type="button"><img src="/practice/astra/2.webp" alt="Astra Nexus · Save archives" loading="lazy"/></button>
+<button type="button"><img src="/practice/astra/3.webp" alt="Astra Nexus · Device records" loading="lazy"/></button>
+<button type="button"><img src="/practice/astra/4.webp" alt="Astra Nexus · Search prototype" loading="lazy"/></button>
+<button type="button"><img src="/practice/astra/5.webp" alt="Astra Nexus · Node operations" loading="lazy"/></button>
+<button type="button"><img src="/practice/astra/6.webp" alt="Astra Nexus · Mission flow" loading="lazy"/></button>
+<button type="button"><img src="/practice/astra/7.webp" alt="Astra Nexus · Character relationships" loading="lazy"/></button>
+</div>
+<details><summary>Development notes</summary><p>Astra Nexus is a sci-fi narrative puzzle game that begins with routine maintenance aboard a space station. Playing as a newly assigned engineer, players repair equipment, search personnel records, and investigate archived data, gradually uncovering hidden events through the cross-examination of evidence.</p>
+<p>The game begins with an ordinary maintenance assignment. As players examine equipment records, search personnel files, and trace historical information, seemingly unrelated clues begin to connect. What starts as a routine repair gradually develops into a self-directed investigation driven by searching, cross-referencing, and questioning.</p>
+<p>As pilots perform aircraft maintenance, they discover that the true issues lie beneath the surface, emerging one after another as the repair process unfolds. The maintenance tasks in the game are grounded in reality, drawing upon actual aviation maintenance records, fault descriptions, and technical inspection procedures.</p>
+<p>Inspired by the Game Jam theme, "Emergence", we explored a narrative structure in which the story gradually unfolds through different sources of information. Characters, equipment, historical records, and station events are no longer isolated narrative elements, but interconnected pieces of evidence.</p>
+<p>As development progressed, we recognized that linear storytelling alone could not fully support an investigative experience. We therefore explored node-based information structures and cross-module searching, allowing players to advance the investigation through independent discovery, information linking, and evidence verification.</p>
+<p>The initial prototype established equipment maintenance aboard a space station as the narrative entry point. Players uncover historical information through an abandoned maintenance assignment. The first demo focused on validating the overall narrative flow and fundamental interactions, without introducing the more complex node-based system.</p>
+<p>After validating the core experience through the greybox prototype, we began developing the narrative structure. Starting with the station's world-building and departmental organization, we mapped key characters, their identities, relationships, and information states, organizing connections between missions, characters, and archives into traceable narrative nodes.</p>
+<p>The early design attempted to incorporate too much information into the node structure, resulting in complex progression and a demanding information experience. However, the prototype successfully validated the potential of node-based narrative organization and revealed areas that required further simplification and refinement.</p>
+<p>With the narrative framework established, we further decomposed the system into distinct node types and relationships, categorizing information such as characters, items, documents, and events while mapping their connections and information flow.</p>
+<p>In parallel, we structured the player's progression from receiving assignments and performing repairs to retrieving information and triggering key events. Prerequisites, unlock conditions, and progression paths were mapped into a unified flowchart. By combining node structures with gameplay flow diagrams, abstract narrative content was translated into an organized and testable system, providing a foundation for subsequent interaction design and implementation.</p>
+<p>Narrative progression, information retrieval, and repair tasks in Constellations are all built around the player's personal terminal. It serves not only as the primary interface, but also as the central gateway to the game's world, clues, and mission progression.</p>
+<p>Before implementation, I used Figma to map out the complete interaction flow, connecting mission intake, information search, archive browsing, repair operations, and key event triggers. This helped define navigation paths, activation conditions, and feedback mechanisms while validating the overall continuity and accessibility of the experience.</p>
+<p>To organize the interconnected relationships between characters, locations, items, documents, and events, I explored a node-based approach inspired by TouchDesigner's visual programming logic, combined with Obsidian's backlinks and graph view.</p>
+<p>By breaking down scattered information into individual nodes and establishing traceable connections, the distribution of clues, information dependencies, and event relationships became easier to visualize and manage. This exploration provided a structural foundation for subsequent interaction design and workflow refinement.</p>
+<p>Based on the game's information architecture and interaction requirements, I categorized content into three node types: Entity, Information, and Function. Through sketches and prototyping, I explored their visual forms, attributes, and connections, developing a node-based framework for narrative organization and information retrieval.</p></details>
+</article>
+<dialog aria-label="Image viewer"><button type="button" aria-label="Close image"><img alt=""/></button></dialog>
 </aside>
 <style is:global>
 .life-album .life-photo-number{font-size:10px;white-space:nowrap;letter-spacing:-.25px}
@@ -113,4 +147,7 @@ import { life } from '../../content/life';
 #game-index article .line-22{border-top:1px solid #999;padding-top:18px;margin-top:22px}
 #game-index .ph-grid{margin:18px 0}
 #game-index dialog img{width:auto;max-width:92vw;max-height:90vh}
+#astra video{display:block;width:100%;aspect-ratio:16/9;background:#1b1721;margin:16px 0 10px}
+#astra a,#astra summary{font:14px/1.6 monospace;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#astra details{border-top:1px solid;padding:14px 0}
 </style>
