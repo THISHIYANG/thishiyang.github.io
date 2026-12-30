@@ -34,4 +34,12 @@ import { portfolio } from '../../content/portfolio';
 #portfolio-reader h2{font:normal clamp(36px,3.5vw,64px)/1.04 Arial,sans-serif;letter-spacing:-.05em;margin:24px 0;text-wrap:balance}
 @media(max-width:959px){#portfolio-reader{width:calc(100vw - 32px);right:16px;border:1px solid}}
 @media(prefers-reduced-motion:reduce){.project-files .file-face{transition:none}}
+@media(min-width:960px){
+  body:has(#portfolio-reader:not([hidden])) .hero-anchor{left:min(50vw,calc(63.3vw - 360px))}
+}
+@media(min-width:601px) and (max-height:800px){
+  .project-files{margin-top:14px;--row:32px}
+  .file-pocket{padding-block:4px}
+  .hero-anchor:has([data-letter-world="games"][data-active]){top:min(46svh,calc(100svh - 430px))}
+}
 </style>
