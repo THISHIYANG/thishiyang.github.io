@@ -7,8 +7,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build",
+    "dev": "node reflection.mjs && astro dev",
+    "build": "node reflection.mjs && astro check && astro build",
     "check": "astro check",
     "preview": "astro preview"
   },

@@ -23,6 +23,7 @@ if(folder && panel){
       name.textContent=portfolio[i].title;
       panel.querySelector<HTMLElement>('[data-londinium]')!.hidden=portfolio[i].id!=='02';
       panel.querySelector<HTMLElement>('[data-origami]')!.hidden=portfolio[i].id!=='03';
+      panel.querySelector<HTMLElement>('[data-reflection]')!.hidden=portfolio[i].id!=='01';
       panel.hidden=false;
       panel.scrollTop=0;
       panel.focus({preventScroll:true});
