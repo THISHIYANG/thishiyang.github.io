@@ -124,7 +124,7 @@ triggers.forEach(t=>t.addEventListener('keydown',e=>{
   }
 }));
 reader.addEventListener('wheel',e=>e.stopPropagation());
-function readingPanel(){return readingArchive() || !!document.querySelector('#game-index:not([hidden])')}
+function readingPanel(){return readingArchive() || !!document.querySelector('#game-index:not([hidden]),#portfolio-reader:not([hidden])')}
 function render(force = false) {
   if (document.documentElement.hasAttribute('data-transition') && !force) return;
   const active = desktop.matches && matchMedia('(hover:hover) and (pointer:fine)').matches ? focused ?? hovered ?? selected : focused ?? selected;
@@ -207,7 +207,7 @@ document.addEventListener('pointermove', event => {
 });
 function clearWorld() { selected = hovered = focused = null; resetMovement(); render(); }
 document.documentElement.addEventListener('pointerleave', event => { if(event.pointerType==='mouse'&&!readingPanel()) clearWorld(); });
-document.addEventListener('pointerdown', event => { if (!(event.target as Element).closest('[data-letter-world],.controls,#creator-reader,#archive-reader,#game-index')) clearWorld(); });
+document.addEventListener('pointerdown', event => { if (!(event.target as Element).closest('[data-letter-world],.controls,#creator-reader,#archive-reader,#game-index,#portfolio-reader')) clearWorld(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') clearWorld(); });
 reduced.addEventListener('change', resetMovement);
 
@@ -259,7 +259,7 @@ document.addEventListener('thishi:preview',event=>{
 document.querySelectorAll<HTMLButtonElement>('[data-language]').forEach(button => {
   button.addEventListener('click', () => {
     const language = button.dataset.language as Language;
-    const pane=document.querySelector<HTMLElement>('#game-index:not([hidden]),#creator-reader:not([hidden]),#archive-reader:not([hidden])');
+    const pane=document.querySelector<HTMLElement>('#game-index:not([hidden]),#portfolio-reader:not([hidden]),#creator-reader:not([hidden]),#archive-reader:not([hidden])');
     const top=pane?.scrollTop??0;
     const offset=(el:Element)=>el.getBoundingClientRect().top-pane!.getBoundingClientRect().top;
     const anchor=top>0 && pane ? [...pane.querySelectorAll<HTMLElement>('section,article:not([hidden]) > *,[data-lang]:not([hidden])')].find(el=>el.offsetHeight && offset(el)+el.offsetHeight>45 && offset(el)<pane.clientHeight) : undefined;
