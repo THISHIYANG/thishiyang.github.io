@@ -14,14 +14,15 @@
 #creator-reader p{margin:0;white-space:pre-line;max-width:69ch}
 #creator-reader section{border-top:1px solid #aaa;padding-top:18px;margin-top:23px}
 #creator-reader header{z-index:2}
-#creator-reader section{display:flow-root}
-#creator-reader section div{display:flex;align-items:center;gap:8px;margin-top:14px;width:min(76%,344px)}
-#creator-reader section img{display:block;width:100%;min-width:0;max-height:min(23vh,192px);object-fit:contain;object-position:left center}
-#creator-reader section div:has(img+img){width:min(90%,390px)}
-#creator-reader section div:has(img+img) img{width:calc(50% - 4px)}
-#creator-reader section.bio-portrait div{float:right;width:min(33%,142px);margin:4px 0 8px 16px}
-#creator-reader .bio-portrait img{max-height:min(25vh,202px);object-position:right top}
-#creator-reader .school-photo{filter:grayscale(1) contrast(1.22)}
+#creator-reader section{display:grid;grid-template-columns:minmax(0,1fr) min(32%,260px);grid-template-rows:auto 1fr;column-gap:clamp(12px,1.5vw,28px);align-items:start}
+#creator-reader section h3{grid-area:1/1}
+#creator-reader section p{grid-area:2/1}
+#creator-reader section div{grid-area:1/2/3/3;display:grid;justify-items:end;justify-self:end;gap:8px;width:100%;margin-top:2px}
+#creator-reader section img{display:block;max-width:100%;height:auto;max-height:min(23vh,192px);object-fit:contain;object-position:right top}
+#creator-reader section.bio-portrait div{max-width:142px}
+#creator-reader .bio-portrait img{max-height:min(25vh,202px)}
+#creator-reader section div:has(img+img) img{max-height:104px}
+@media(max-width:600px){#creator-reader section h3{grid-column:1/-1}#creator-reader section div{grid-row:2}}
 #creator-reader:lang(zh) p{line-height:1.78}
 @media(max-width:600px){#creator-reader{box-sizing:border-box;max-width:calc(100vw - 20px);right:10px}#creator-reader h3{line-height:1.4}}
 @media(min-width:960px){
