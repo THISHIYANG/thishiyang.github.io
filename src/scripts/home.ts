@@ -425,3 +425,23 @@ document.addEventListener('thishi:scene-ready', () => {
 });
 
 
+
+// Stable public links for selected projects. Reuse the normal readers.
+function openLinkedProject(){
+  const project=new URLSearchParams(location.search).get('project');
+  const files=['reflection-line','an-excavation-of-londinium','origami-fans'];
+  const index=files.indexOf(project??'');
+  const issue=project==='p1oneer-and-play';
+  if(!issue&&index<0)return;
+  selected=issue?'ideas':'games';
+  focused=hovered=null;
+  render(true);
+  if(issue){
+    document.querySelector<HTMLElement>('[data-archive-drawer]')?.click();
+    document.querySelector<HTMLButtonElement>('#archive-reader .issue-gallery button')?.click();
+  }else{
+    document.querySelectorAll<HTMLButtonElement>('[data-portfolio] [data-file]')[index]?.click();
+  }
+}
+if(document.readyState==='complete')openLinkedProject();
+else window.addEventListener('load',openLinkedProject,{once:true});
