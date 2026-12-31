@@ -40,3 +40,13 @@
 .paper .leaf.left,.paper .left .front,.paper .right .back{--spine:right}
 .paper .empty{visibility:hidden}
 @media(max-width:600px){#archive-reader.magazine{inset:12vh 4px auto;width:calc(100vw - 8px);height:auto;padding:0 3px 10px}#archive-reader.magazine .paper{margin:12px auto 0}#archive-reader.magazine header{font-size:10px}#archive-reader.magazine header button{padding-inline:3px}}
+
+#archive-reader .issue-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(8px,1vw,22px);border-top:1px solid;padding-top:18px}
+#archive-reader .issue-gallery button{display:block;align-self:start;padding:0;min-width:0;color:inherit;background:transparent}
+#archive-reader .issue-gallery img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;margin:0 0 10px;box-shadow:0 0 0 1px #0001}
+#archive-reader .issue-gallery strong{display:block;font:500 clamp(13px,.93vw,17px)/1.36 Arial,sans-serif}
+#archive-reader .issue-gallery span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 6px;margin-top:7px;font:11px/1.4 var(--mono,monospace)}
+#archive-reader .issue-gallery b{font-weight:400}
+#archive-reader .issue-gallery button:is(:hover,:focus-visible) img{outline:1px solid currentColor;outline-offset:2px}
+#archive-reader .issue-gallery button:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){#archive-reader .issue-gallery span{font-size:10px}}
