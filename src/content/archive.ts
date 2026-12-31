@@ -1,1 +1,1 @@
-export const archive = ['P1ONEER', 'PERSONAL STUDY', 'GAME DEVLOG'] as const;
+export const archive = ['P1ONEER & PLAY', 'PERSONAL STUDY', 'GAME DEVLOG'] as const;

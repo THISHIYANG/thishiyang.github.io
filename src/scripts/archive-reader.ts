@@ -10,8 +10,8 @@ const books = [
  ['Pt.1｜回到2001','Pt.2｜虚拟行为','Pt.3｜消费主义批判与侠盗猎车手'],
  ["GAME DEV LOG 01 | 涌现与回忆 —— 未领取的过去","GAME DEV LOG 02｜调查与涌现 —— 节点之间","GAME DEV LOG 03 | 群星","GAME DEV LOG 04｜欢迎来到群星号","GAME DEV LOG 05 | 《星群 ASTRA NEXUS》 实机演示","GAME DEV LOG 06 | 节点之间，星群涌现"]
 ];
-const labels=['P1ONEER','PERSONAL STUDY','GAME DEVLOG'];
-let group=0, item=-1, page=1, startX=0, token=0;
+const labels=['P1ONEER & PLAY','PERSONAL STUDY','GAME DEVLOG'];
+let group=0, item=-1, token=0;
 const translations=new Map<string,[string,string]>();
 function copy(en:string,zh:string){
  const pair:[string,string]=[en,zh];
@@ -41,48 +41,104 @@ function show(g:number,index=-1){
  group=g; item=index;
 
  const titles=books[g];
+ shelf.classList.toggle('magazine',g===0&&index===0);
  shelf.hidden=false;
  drawers[g].setAttribute('aria-expanded','true');
  const title=labels[g];
  shelf.setAttribute('aria-label',title);
  const bar=el('header');
  bar.append(index<0?el('span','I WILL / ARCHIVE'):action(copy('← CONTENTS','← 返回目录'),()=>show(g)),action(copy('CLOSE ×','关闭 ×'),dismissArchive));
+ if(g===0&&index===0)bar.insertBefore(el('strong','P1ONEER & PLAY   /   Nº 1'),bar.lastChild);
  shelf.append(bar);
- const name=g===0?'P1ONEER':g===1?'回到2000，从模拟人生开始模拟真实':'星群 ASTRA NEXUS';
- shelf.append(el('small',g===1?'PERSONAL STUDY / READING GAME STUDIES 001':g===2?'GAME DEVLOG':'THISHI / EDITORIAL SERIES'),el('h2',name));
- if(!g)shelf.append(el('p',copy('A visual magazine in two sides. Side A introduces a pioneer in art and culture. Side B revisits their work through play.','一本像唱片一样分为两面的视觉杂志。A 面走近艺术与文化中的先锋人物，B 面从游戏与互动的角度重读他们的作品。')));
+ const name=g===0?labels[0]:g===1?'回到2000，从模拟人生开始模拟真实':'星群 ASTRA NEXUS';
+ if(index<0||g!==0)shelf.append(el('small',g===1?'PERSONAL STUDY / READING GAME STUDIES 001':g===2?'GAME DEVLOG':'THISHI / EDITORIAL SERIES'),el('h2',name));
+ if(!g&&index<0)shelf.append(el('p',copy('A visual magazine in two sides. Side A introduces a pioneer in art and culture. Side B revisits their work through play.','一本像唱片一样分为两面的视觉杂志。A 面走近艺术与文化中的先锋人物，B 面从游戏与互动的角度重读他们的作品。')));
  if(index<0){
   titles.forEach((t,i)=>{
    const b=action((g===2?t.replace(/^GAME /,''):t)+'  →',()=>show(g,i));
    b.className='entry'; shelf.append(b);
   });
  }else{
-  shelf.append(el('h3',titles[index]));
+  if(g)shelf.append(el('h3',titles[index]));
   if(!g){
-   page=1;
    const paper=el('div'),nav=el('nav'),counter=el('span');
    paper.className='paper';
-   const prev=action('←',()=>flip(-1)),next=action('→',()=>flip(1));
-   prev.setAttribute('aria-label','Previous page');next.setAttribute('aria-label','Next page');
-   function flip(dir:number){
-    if(page+dir<1||page+dir>21)return;
-    page+=dir;
-    const old=paper.querySelector('img');
-    const pic=new Image();
-    pic.alt='P1ONEER · '+page;
-    pic.src='/read/p'+String(page).padStart(2,'0')+'.webp';
-    paper.replaceChildren(pic);
-    if(old&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-     paper.append(old);
-     old.style.cssText='position:absolute;inset:0;transform-origin:'+(dir>0?'right':'left')+' center';
-     old.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+(-dir*92)+'deg)',filter:'brightness(.65)'}],{duration:420,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>old.remove();
+   counter.setAttribute('aria-live','polite');
+   const prev=action('←',()=>start(-1,true)),next=action('→',()=>start(1,true));
+   prev.setAttribute('aria-label','Previous spread / 上一跨页');
+   next.setAttribute('aria-label','Next spread / 下一跨页');
+   nav.append(prev,counter,next);shelf.append(nav,paper);
+   let n=0,dir=0,x=0,progress=0,pointer=-1,busy=false;
+   const pages=new Map<number,HTMLImageElement>();
+   function page(i:number){
+    if(!pages.has(i)){
+     const img=new Image();
+     img.alt='P1ONEER & PLAY · '+i;
+     img.draggable=false;
+     img.src='/read/p'+String(i).padStart(2,'0')+'.webp';
+     pages.set(i,img);
     }
-    counter.textContent=page+' / 21';
-    prev.disabled=page===1;next.disabled=page===21;
+    return pages.get(i)!;
    }
-   paper.onpointerdown=e=>{startX=e.clientX;paper.setPointerCapture(e.pointerId);e.preventDefault()};
-   paper.onpointerup=e=>flip(Math.abs(e.clientX-startX)>25?Math.sign(e.clientX-startX):1);
-   nav.append(prev,counter,next);shelf.append(nav,paper);flip(0);
+   function face(i:number,side:string){
+    const node=el('div');node.className='leaf '+side;
+    if(i)node.append(page(i));else node.classList.add('empty');
+    return node;
+   }
+   function rest(){
+    dir=0;busy=false;pointer=-1;
+    paper.replaceChildren(face(n,'left'),face(n+1,'right'));
+    counter.textContent=(n?n+'–'+(n+1):'1')+' / 21';
+    prev.disabled=n===0;next.disabled=n===20;
+    for(let i=Math.max(1,n-2);i<=Math.min(21,n+3);i++)page(i);
+   }
+   const turn=el('div');turn.className='turn';
+   function draw(p:number){
+    progress=Math.min(1,Math.max(0,p));
+    turn.style.transform='rotateY('+(-180*dir*progress)+'deg)';
+    turn.style.setProperty('--shade',String(.26*Math.sin(Math.PI*progress)));
+   }
+   function settle(commit:boolean){
+    if(!dir||busy)return;
+    busy=true;pointer=-1;
+    const from=progress,to=commit?1:0,begin=performance.now();
+    const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.max(135,500*Math.abs(to-from));
+    function frame(time:number){
+     if(token!==generation)return;
+     const t=duration?Math.min(1,Math.max(0,(time-begin)/duration)):1;
+     draw(from+(to-from)*(t*t*(3-2*t)));
+     if(t<1)requestAnimationFrame(frame);
+     else{if(commit)n+=dir*2;rest()}
+    }
+    frame(begin);
+   }
+   function start(d:number,auto:boolean){
+    if(dir||n+d*2<0||n+d*2>20)return false;
+    dir=d;
+    const right=d>0;
+    turn.className='turn '+(right?'right':'left');
+    turn.replaceChildren(face(right?n+1:n,'front'),face(right?n+2:n-1,'back'));
+    draw(0);
+    paper.replaceChildren(face(right?n:n-2,'left'),face(right?n+3:n+1,'right'),turn);
+    if(auto)settle(true);
+    return true;
+   }
+   paper.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    const rect=paper.getBoundingClientRect();
+    if(!start(e.clientX<rect.left+rect.width/2?-1:1,false))return;
+    pointer=e.pointerId;x=e.clientX;paper.setPointerCapture(pointer);e.preventDefault();
+   };
+   paper.onpointermove=e=>{
+    if(e.pointerId===pointer)draw((x-e.clientX)*dir/(paper.clientWidth*.52));
+   };
+   paper.onpointerup=e=>{
+    if(e.pointerId!==pointer)return;
+    const travel=(x-e.clientX)*dir;
+    settle(Math.abs(travel)<6||travel>Math.min(72,paper.clientWidth*.13));
+   };
+   paper.onlostpointercapture=paper.onpointercancel=e=>{if(e.pointerId===pointer)settle(false)};
+   rest();
   }else{
    const article=el('article','…'); shelf.append(article);
    const file=g===1?'a'+index:'ABCDEF'[index];

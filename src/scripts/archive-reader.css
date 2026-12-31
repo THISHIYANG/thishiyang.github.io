@@ -22,3 +22,21 @@
 @media(max-width:959px){#archive-reader{width:calc(100vw - 32px);right:16px;bottom:24px;border:1px solid}}
 @media(min-width:960px){body:has(#archive-reader:not([hidden])) .hero-anchor{left:31vw}body:has(#archive-reader:not([hidden])) .letter{font-size:min(10vw,148px)}body:has(#archive-reader:not([hidden])) #copy-ideas{left:auto;right:0}}
 
+
+#archive-reader.magazine{inset:8vh 3vw auto;width:min(94vw,1420px);margin:auto;height:86dvh;box-sizing:border-box;border:1px solid;padding:0 clamp(8px,1.5vw,26px) 12px;display:flex;flex-direction:column;overflow:hidden}
+#archive-reader.magazine header{margin:0}
+#archive-reader.magazine strong{font:600 clamp(10px,1vw,15px) var(--mono);letter-spacing:.025em}
+#archive-reader.magazine nav,#archive-reader.magazine header{position:static;flex-shrink:0}
+#archive-reader.magazine .paper{width:min(100%,calc(129dvh - 184px));aspect-ratio:3/2;max-height:none;flex:none;margin:auto;perspective:2400px;touch-action:pan-y pinch-zoom;cursor:grab}
+#archive-reader.magazine .paper:active{cursor:grabbing}
+.paper .leaf,.paper .turn{position:absolute;top:0;width:50%;height:100%;pointer-events:none}
+.paper .left{left:0;transform-origin:right center}
+.paper .right{right:0;transform-origin:left center}
+.paper .turn{transform-style:preserve-3d;z-index:1}
+.paper .leaf{background:#fff;box-shadow:0 3px 12px #0002}
+.paper .turn .leaf{width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.paper .back{transform:rotateY(180deg)}
+.paper .leaf::after{content:'';position:absolute;inset:0;background:linear-gradient(to var(--spine,left),transparent 88%,#0001 98%,#0003),rgba(0,0,0,var(--shade,0))}
+.paper .leaf.left,.paper .left .front,.paper .right .back{--spine:right}
+.paper .empty{visibility:hidden}
+@media(max-width:600px){#archive-reader.magazine{inset:12vh 4px auto;width:calc(100vw - 8px);height:auto;padding:0 3px 10px}#archive-reader.magazine .paper{margin:12px auto 0}#archive-reader.magazine header{font-size:10px}#archive-reader.magazine header button{padding-inline:3px}}
