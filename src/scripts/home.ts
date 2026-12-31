@@ -141,7 +141,7 @@ function closeProfile(){
 }
 wide.addEventListener('change',closeProfile);
 function fitReader(){
-  if(reader.hidden) return;
+  if(reader.hidden || !wide.matches) return;
   const box=letters.getBoundingClientRect();
   const scale=Math.min(1,(reader.getBoundingClientRect().left-box.left-24)/box.width);
   buttons.forEach(b=>{
@@ -151,7 +151,7 @@ function fitReader(){
 }
 window.addEventListener('resize',fitReader);
 function openProfile(target:HTMLElement){
-  if(!wide.matches || target.hasAttribute('data-reading')) return;
+  if(target.hasAttribute('data-reading')) return;
   const entry=profiles[triggers.indexOf(target)%3];
   if(!entry) return;
   closeProfile();

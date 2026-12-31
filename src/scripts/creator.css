@@ -31,3 +31,5 @@
 .hero[data-reading] [data-identity-unit]:not(:has([data-reading])) .portrait-proof{visibility:hidden}
 .hero[data-reading] #copy-about{max-width:calc(50vw - 130px)}
 }
+
+@media(max-width:959px){#creator-reader{box-sizing:border-box;inset:max(72px,10dvh) 10px 12px;width:auto;z-index:50;border:1px solid;padding:0 16px 30px}#creator-reader header{padding:8px 0}#creator-reader header button{min-height:36px}}
