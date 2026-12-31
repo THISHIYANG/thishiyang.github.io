@@ -1,558 +1,128 @@
-const STORAGE_KEY = 'thishi-field-layout-v1';
-
-interface SavedFieldObject {
-  x: number;
-  y: number;
-  z: number;
+import {portfolio} from '../content/portfolio';
+import {life} from '../content/life';
+import {show as read, books} from './archive-reader';
+const pane=document.querySelector<HTMLElement>('[data-field-canvas]')!;
+const board=pane.querySelector<HTMLElement>('.deck')!;
+const reset=pane.querySelector('button')!;
+const cards:HTMLButtonElement[]=[];
+const zh=()=>document.documentElement.lang.startsWith('zh');
+const captions:(()=>void)[]=[];
+const files=document.querySelectorAll<HTMLButtonElement>('[data-portfolio] [data-file]');
+const readers=['#game-index','#portfolio-reader','#archive-reader'];
+let last:HTMLButtonElement|undefined;
+function add(name:string,cn:string,src:string,section:string,tag:string,open:()=>void){
+ const b=document.createElement('button');
+ b.type='button';b.className='folio';b.dataset.cursor='interactive';
+ const img=new Image();img.alt='';img.draggable=false;img.decoding='async';
+ img.loading='lazy';img.dataset.src=src;
+ const title=document.createElement('strong'),meta=document.createElement('span');
+ meta.textContent=section+' / '+tag;
+ captions.push(()=>title.textContent=zh()?cn:name);
+ b.append(img,title,meta);
+ b.onclick=()=>{
+   if(block===b){block=undefined;return}
+   document.dispatchEvent(new Event('field:close'));
+   last=b;open();
+ };
+ cards.push(b);board.append(b);
 }
-
-type SavedFieldLayout = Record<string, SavedFieldObject>;
-
-const fieldCanvas =
-  document.querySelector<HTMLElement>('[data-field-canvas]');
-
-if (fieldCanvas) {
-  const canvas = fieldCanvas;
-  /* =======================================================
-   FIELD FILTER
-   ======================================================= */
-
-const tokens = [
-  ...canvas.querySelectorAll<HTMLButtonElement>(
-    '[data-field-token][data-filter]'
-  ),
-];
-
-const cards = [
-  ...canvas.querySelectorAll<HTMLElement>(
-    '[data-field-card]'
-  ),
-];
-
-let activeFilterToken: HTMLButtonElement | null = null;
-
-
-function clearFilter() {
-  activeFilterToken = null;
-
-  canvas.removeAttribute(
-    'data-filtering'
-  );
-
-  tokens.forEach((token) => {
-    token.setAttribute(
-      'aria-pressed',
-      'false'
-    );
-  });
-
-  cards.forEach((card) => {
-    card.removeAttribute(
-      'data-filter-match'
-    );
-  });
+const practice=(i:number,game?:number)=>()=>{
+ document.dispatchEvent(new CustomEvent('field:practice',{detail:i}));
+ if(game!==undefined)document.querySelectorAll<HTMLButtonElement>('#game-index [data-game]')[game]?.click();
+};
+function project(i:number){
+ const n=portfolio[i].title;
+ add(n,n,'/portfolio/'+['reflection/poster.jpg','londinium/1-01.jpg','origami/04.webp'][i],'Portfolio',['Film','History','Craft'][i],()=>files[i].click());
 }
-
-
-function applyFilter(
-  token: HTMLButtonElement
-) {
-  const filter =
-    token.dataset.filter;
-
-  const value =
-    token.dataset.filterValue;
-
-  if (!filter || !value) return;
-
-
-  /* clicking active token again = clear */
-
-  if (activeFilterToken === token) {
-    clearFilter();
-    return;
-  }
-
-
-  activeFilterToken = token;
-
-  canvas.setAttribute(
-    'data-filtering',
-    ''
-  );
-
-
-  tokens.forEach((item) => {
-    item.setAttribute(
-      'aria-pressed',
-      String(item === token)
-    );
-  });
-
-
-  cards.forEach((card) => {
-
-    let cardValue = '';
-
-
-    if (filter === 'type') {
-      cardValue =
-        card.dataset.fieldType ?? '';
-    }
-
-
-    if (filter === 'status') {
-      cardValue =
-        card.dataset.fieldStatus ?? '';
-    }
-
-
-    if (filter === 'year') {
-      cardValue =
-        card.dataset.fieldYear ?? '';
-    }
-
-
-    card.setAttribute(
-      'data-filter-match',
-      String(cardValue === value)
-    );
-  });
+function group(i:number){
+ add(life[i].alt,['','插画','动态影像','视觉实验','交互设计','角色设计'][i],life[i].image!,'Practice',['','Drawing','Motion','Visual','AR','Character'][i],practice(i));
 }
-
-tokens.forEach((token) => {
-
-  token.addEventListener(
-    'click',
-    (event) => {
-
-      /*
-       If the token was dragged,
-       do not activate filtering.
-      */
-
-      if (
-        token.dataset.justDragged ===
-        'true'
-      ) {
-        event.preventDefault();
-        return;
-      }
-
-      if (canvas.hasAttribute('data-peek-open')) {
-        canvas.dispatchEvent(new CustomEvent('field:close-peek', { detail: { restoreFocus: false, immediate: true } }));
-      }
-      applyFilter(token);
-    }
-  );
+function game(i:number){
+ add(['Pseudo-Human Test','Astra Nexus','TOYDUET'][i],['伪人测试','星群','玩具岛'][i],'/practice/'+['pseudo-hd/1.webp','astra/terminal.webp','toyduet/cover.webp'][i],'Practice','Game',practice(0,i));
+}
+function study(i:number){
+ add(['Back to 2001','Virtual Behaviour','Consumerism & GTA'][i],books[1][i].split('｜')[1],'/read/s'+[0,14,24][i]+'.webp','Archive','Study 0'+(i+1),()=>read(1,i));
+}
+function log(i:number){
+ add(['Unclaimed Memories','Between Nodes','Constellations','Welcome Aboard','Astra Nexus Demo','Emergence'][i],books[2][i].split(/\||｜/).pop()!.trim(),'/media/devlogs/astra-nexus/'+['A-1.png','B-1.jpg','C-1.png','D-2.png','E-1.png','F-1.png'][i],'Archive','Devlog 0'+(i+1),()=>read(2,i));
+}
+project(0);group(1);
+add('P1ONEER & PLAY','P1ONEER & PLAY','/read/p01.webp','Archive','Rules',()=>read(0,0));
+project(2);game(1);project(1);group(5);study(0);group(2);game(2);log(0);group(3);study(1);group(4);log(1);game(0);study(2);
+for(let i=2;i<books[2].length;i++)log(i);
+function translate(){
+ captions.forEach(fn=>fn());
+ reset.textContent=zh()?'↺ 复位':'↺ RESET';
+}
+translate();document.addEventListener('thishi:language',translate);
+let z=1,block:HTMLButtonElement|undefined;
+const key='thishi-wall-21-v1';
+let positions:Record<number,number[]>={};
+try{positions=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(positions))}catch{}}
+function place(b:HTMLElement,x:number,y:number){
+ b.style.left=Math.max(0,Math.min(board.clientWidth-b.offsetWidth,x))+'px';
+ b.style.top=Math.max(0,Math.min(board.clientHeight-b.offsetHeight,y))+'px';
+}
+function layout(){
+ if(!board.clientWidth)return;
+ const w=board.clientWidth,cols=Math.max(2,Math.min(7,Math.floor((w+16)/196))),gap=Math.min(25,w*.036);
+ const width=(w-gap*(cols-1))/cols,h=width*86/59;
+ board.style.height=(Math.ceil(cards.length/cols)*(h+gap)+h*.33)+'px';
+ cards.forEach((b,i)=>{
+  const c=i%cols,p=positions[i];
+  b.style.width=width+'px';b.style.zIndex=String(p?.[2]||1);z=Math.max(z,p?.[2]||1);
+  place(b,p?p[0]*(w-width):c*(width+gap),p?p[1]*(board.clientHeight-h):Math.floor(i/cols)*(h+gap)+[.13,.34,0,.22,.06,.29,.1][c]*h);
+ });
+}
+new ResizeObserver(layout).observe(pane);
+reset.onclick=()=>{positions={};save();layout();pane.scrollTop=0};
+function sync(){
+ if(document.documentElement.dataset.mode==='field'){
+  for(const img of board.querySelectorAll<HTMLImageElement>('img[data-src]')){img.src=img.dataset.src!;delete img.dataset.src}
+  layout();
+ }else document.dispatchEvent(new Event('field:close'));
+}
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
+let drag:{b:HTMLButtonElement,id:number,x:number,y:number,l:number,t:number,scroll:number,start:number,state:string}|undefined;
+board.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ block=undefined;
+ const b=(e.target as Element).closest<HTMLButtonElement>('.folio');if(!b)return;
+ b.setPointerCapture(e.pointerId);
+ drag={b,id:e.pointerId,x:e.clientX,y:e.clientY,l:b.offsetLeft,t:b.offsetTop,scroll:pane.scrollTop,start:performance.now(),state:''};
+};
+board.onpointermove=e=>{
+ const d=drag;if(!d||e.pointerId!==d.id)return;
+ const dx=e.clientX-d.x,dy=e.clientY-d.y;
+ if(!d.state){
+  if(Math.hypot(dx,dy)<6)return;
+  block=d.b;
+  d.state=e.pointerType==='touch'&&performance.now()-d.start<210&&Math.abs(dy)>Math.abs(dx)?'scroll':'move';
+  if(d.state==='move'){d.b.classList.add('held');d.b.style.zIndex=String(++z)}
+ }
+ if(d.state==='scroll'){pane.scrollTop=d.scroll-dy;return}
+ const r=pane.getBoundingClientRect();
+ if(e.clientY>r.bottom-36)pane.scrollTop+=10;
+ if(e.clientY<r.top+36)pane.scrollTop-=10;
+ place(d.b,d.l+dx,d.t+dy+pane.scrollTop-d.scroll);
+};
+function end(e:PointerEvent){
+ const d=drag;if(!d||e.pointerId!==d.id)return;
+ const b=d.b;
+ if(d.state==='move'){
+  b.classList.remove('held');
+  positions[cards.indexOf(b)]=[b.offsetLeft/(board.clientWidth-b.offsetWidth),b.offsetTop/(board.clientHeight-b.offsetHeight),z];save();
+ }
+ drag=undefined;setTimeout(()=>block=undefined,0);
+}
+board.onpointerup=end;board.onpointercancel=end;board.onlostpointercapture=end;
+function watchReaders(){
+const panels=readers.map(s=>document.querySelector<HTMLElement>(s)!);
+const observer=new MutationObserver(()=>{
+ if(last&&panels.every(p=>p?.hidden)){last.focus({preventScroll:true});last=undefined}
 });
+for(const p of panels)if(p)observer.observe(p,{attributes:true,attributeFilter:['hidden']});
 
-document.addEventListener(
-  'keydown',
-  (event) => {
-
-    if (
-      event.key === 'Escape' &&
-      activeFilterToken &&
-      !canvas.hasAttribute('data-peek-open')
-    ) {
-      clearFilter();
-    }
-  }
-);
-
-  const objects = [
-    ...canvas.querySelectorAll<HTMLElement>(
-      '[data-field-card], [data-field-token]'
-    ),
-  ];
-
-  const resetButton =
-    canvas.querySelector<HTMLButtonElement>('[data-field-reset]');
-
-  let savedLayout: SavedFieldLayout = {};
-
-  let topZ = 50;
-
-
-  /* =======================================================
-     LOAD SAVED LAYOUT
-     ======================================================= */
-
-  try {
-    const raw =
-      localStorage.getItem(STORAGE_KEY);
-
-    if (raw) {
-      const parsed: unknown = JSON.parse(raw);
-      if(parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-        for(const [id, item] of Object.entries(parsed)) {
-          if(item && typeof item === 'object' && Number.isFinite(item.x) && Number.isFinite(item.y) && Number.isInteger(item.z) && item.z >= 0) savedLayout[id] = {x:item.x,y:item.y,z:item.z};
-        }
-      }
-    }
-  } catch {
-    savedLayout = {};
-  }
-
-
-  /* =======================================================
-     APPLY SAVED POSITIONS
-     ======================================================= */
-
-  objects.forEach((object) => {
-    const id = object.dataset.fieldId;
-
-    if (!id) return;
-
-    const saved = savedLayout[id];
-
-    if (saved) {
-      object.style.left =
-        `${saved.x * 100}%`;
-
-      object.style.top =
-        `${saved.y * 100}%`;
-
-      object.style.zIndex =
-        String(saved.z);
-
-      topZ =
-        Math.max(topZ, saved.z);
-    } else {
-      const defaultZ =
-        Number.parseInt(
-          getComputedStyle(object).zIndex
-        );
-
-      if (Number.isFinite(defaultZ)) {
-        topZ =
-          Math.max(topZ, defaultZ);
-      }
-    }
-  });
-
-
-  /* =======================================================
-     SAVE ONE OBJECT
-     ======================================================= */
-
-  function saveObject(
-    object: HTMLElement
-  ) {
-    const id =
-      object.dataset.fieldId;
-
-    if (!id) return;
-
-    // Persist CSS anchors, not transformed screen centers (tokens use top-left anchors).
-    const centerX = object.offsetLeft;
-    const centerY = object.offsetTop;
-
-    const z =
-      Number.parseInt(
-        object.style.zIndex ||
-        getComputedStyle(object).zIndex
-      ) || 1;
-
-    savedLayout[id] = {
-      x: centerX / canvas.clientWidth,
-      y: centerY / canvas.clientHeight,
-      z,
-    };
-
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedLayout)); } catch { /* Keep dragging usable when storage is unavailable. */ }
-  }
-
-
-  /* =======================================================
-     DRAG
-     ======================================================= */
-
-  objects.forEach((object) => {
-
-    object.addEventListener(
-      'dragstart',
-      (event) => {
-        event.preventDefault();
-      }
-    );
-
-    let startPointerX = 0;
-    let startPointerY = 0;
-
-    let startLeft = 0;
-    let startTop = 0;
-
-    let dragging = false;
-
-
-    object.addEventListener(
-      'pointerdown',
-      (event) => {
-
-        if (canvas.hasAttribute('data-peek-open') || !event.isPrimary || event.button !== 0) {
-          return;
-        }
-
-        startPointerX =
-          event.clientX;
-
-        startPointerY =
-          event.clientY;
-
-        startLeft = object.offsetLeft;
-        startTop = object.offsetTop;
-        delete object.dataset.justDragged;
-
-        dragging = false;
-
-
-        /* Tokens come forward on grab. Cards only change z-order after
-           crossing the drag threshold; a Peek click never writes layout. */
-        if (object.matches('[data-field-token]')) {
-          topZ += 1;
-          object.style.zIndex = String(topZ);
-        }
-
-
-        object.setPointerCapture(
-          event.pointerId
-        );
-
-        object.setAttribute(
-          'data-grabbed',
-          ''
-        );
-      }
-    );
-
-
-    object.addEventListener(
-      'pointermove',
-      (event) => {
-
-        if (
-          !object.hasPointerCapture(
-            event.pointerId
-          )
-        ) {
-          return;
-        }
-
-
-        const dx =
-          event.clientX -
-          startPointerX;
-
-        const dy =
-          event.clientY -
-          startPointerY;
-
-
-        const distance =
-          Math.hypot(dx, dy);
-
-
-        /* 5px threshold */
-
-        if (distance > 5 && !dragging) {
-          dragging = true;
-          if (object.matches('[data-field-card]')) {
-            topZ += 1;
-            object.style.zIndex = String(topZ);
-          }
-        }
-
-
-        if (!dragging) return;
-
-
-        const canvasRect =
-          canvas.getBoundingClientRect();
-
-
-
-
-        let x =
-          startLeft + dx / (canvasRect.width / canvas.clientWidth);
-
-        let y =
-          startTop + dy / (canvasRect.height / canvas.clientHeight);
-
-
-        /* Keep at least 32px visible */
-
-        const visible = 32;
-
-
-        x = Math.max(
-          visible -
-          (object.matches('[data-field-token]') ? 0 : object.offsetWidth / 2),
-
-          Math.min(
-            canvas.clientWidth -
-            visible +
-            (object.matches('[data-field-token]') ? 0 : object.offsetWidth / 2),
-
-            x
-          )
-        );
-
-
-        y = Math.max(
-          visible -
-          (object.matches('[data-field-token]') ? 0 : object.offsetHeight / 2),
-
-          Math.min(
-            canvas.clientHeight -
-            visible +
-            (object.matches('[data-field-token]') ? 0 : object.offsetHeight / 2),
-
-            y
-          )
-        );
-
-
-        /*
-         Convert position back to percentages.
-
-         This is important:
-         the FIELD layout can survive different
-         desktop resolutions.
-        */
-
-        const xPercent =
-          (x / canvas.clientWidth) * 100;
-
-        const yPercent =
-          (y / canvas.clientHeight) * 100;
-
-
-        object.style.left =
-          `${xPercent}%`;
-
-        object.style.top =
-          `${yPercent}%`;
-
-
-        object.style.transform =
-          object.matches('[data-field-token]') ? 'scale(1.025)' : 'translate(-50%, -50%) rotate(0deg) scale(1.025)';
-      }
-    );
-
-
-    object.addEventListener(
-      'pointerup',
-      (event) => {
-
-        if (
-          !object.hasPointerCapture(
-            event.pointerId
-          )
-        ) {
-          return;
-        }
-
-
-        object.releasePointerCapture(
-          event.pointerId
-        );
-
-
-        object.removeAttribute(
-          'data-grabbed'
-        );
-
-
-        /*
-         Let CSS restore the object's
-         original rotation.
-        */
-
-        object.style.removeProperty(
-          'transform'
-        );
-        if (dragging || object.matches('[data-field-token]')) {
-          saveObject(object);
-        }
-
-        if (dragging) {
-
-          object.dataset.justDragged =
-            'true';
-
-
-
-        }
-      }
-    );
-
-
-    object.addEventListener('pointercancel', () => {
-      object.removeAttribute('data-grabbed');object.style.removeProperty('transform');
-      if(dragging)saveObject(object);dragging=false;
-    });
-
-    /* Prevent drag from becoming link click */
-
-    object.addEventListener(
-      'click',
-      (event) => {
-
-        if (
-          object.dataset.justDragged ===
-          'true'
-        ) {
-          event.preventDefault();
-        }
-      }
-    );
-  });
-
-
-  /* =======================================================
-     RESET FIELD
-     ======================================================= */
-
-  resetButton?.addEventListener(
-    'click',
-    () => {
-
-      canvas.dispatchEvent(new CustomEvent('field:close-peek', { detail: { restoreFocus: false, immediate: true } }));
-      try { localStorage.removeItem(STORAGE_KEY); } catch { /* Reset still restores the in-memory layout. */ }
-
-      savedLayout = {};
-
-      topZ = 50;
-
-
-      objects.forEach((object) => {
-
-        /*
-         Remove ONLY the properties created
-         by the drag system.
-
-         The original CSS / field.ts layout
-         automatically becomes visible again.
-        */
-
-        object.style.removeProperty(
-          'left'
-        );
-
-        object.style.removeProperty(
-          'top'
-        );
-
-        object.style.removeProperty(
-          'z-index'
-        );
-
-        object.style.removeProperty(
-          'transform'
-        );
-      });
-    }
-  );
 }
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchReaders);else queueMicrotask(watchReaders);

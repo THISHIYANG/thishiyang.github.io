@@ -14,6 +14,7 @@ if(folder && panel){
     files[current].setAttribute('aria-expanded','false');
     if(restore)files[current].focus({preventScroll:true});
   };
+  document.addEventListener('field:close',()=>dismiss());
   files.forEach((file,i)=>{
     file.onclick=()=>{
       files[current].setAttribute('aria-expanded','false');

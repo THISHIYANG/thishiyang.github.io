@@ -1,14 +1,1 @@
----
-import FieldCard from './FieldCard.astro';
-import FieldPeek from './FieldPeek.astro';
-import { fieldItems } from '../../content/field';
----
-<section class="field-canvas" data-field-canvas aria-label="THISHI Field">
-  {fieldItems.length > 0 && <>
-    <div class="field-origin">
-      <button class="field-reset" type="button" data-field-reset data-cursor="interactive">RESET FIELD</button>
-    </div>
-    {fieldItems.map(item => <FieldCard item={item} />)}
-    <FieldPeek />
-  </>}
-</section>
+<section class="field-canvas" data-field-canvas aria-label="THISHI Field"><div class="deck"></div><button type="button" class="wall-reset" data-cursor="interactive">↺ RESET</button></section>

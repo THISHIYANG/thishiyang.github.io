@@ -41,6 +41,8 @@ if (album) {
     clips.forEach(clip=>clip.pause());
     motion.hidden=illustration.hidden=true;extra.forEach(el=>el.hidden=true);
   }
+  document.addEventListener('field:practice',e=>showShelf((e as CustomEvent<number>).detail));
+  document.addEventListener('field:close',closeGame);
   function showShelf(i:number){
     closeGame();
     const label=photos[i].alt.toUpperCase();

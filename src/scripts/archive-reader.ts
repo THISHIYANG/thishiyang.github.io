@@ -198,3 +198,6 @@ document.addEventListener('thishi:language',()=>{
 document.addEventListener('thishi:freeze',dismissArchive);
 export const readingArchive=()=>!shelf.hidden;
 
+
+document.addEventListener('field:close',dismissArchive);
+export {show,books};
