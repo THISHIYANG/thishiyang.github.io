@@ -13,8 +13,17 @@
 #creator-reader h3{font:bold 1.05em/1.25 Arial,sans-serif;margin:0 0 8px}
 #creator-reader p{margin:0;white-space:pre-line;max-width:69ch}
 #creator-reader section{border-top:1px solid #aaa;padding-top:18px;margin-top:23px}
-#creator-reader section div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:15px;align-items:start}
-#creator-reader img{width:100%;height:auto;max-height:57vh;object-fit:contain;display:block}
+#creator-reader header{z-index:2}
+#creator-reader section{display:flow-root}
+#creator-reader section div{display:flex;align-items:center;gap:8px;margin-top:14px;width:min(76%,344px)}
+#creator-reader section img{display:block;width:100%;min-width:0;max-height:min(23vh,192px);object-fit:contain;object-position:left center}
+#creator-reader section div:has(img+img){width:min(90%,390px)}
+#creator-reader section div:has(img+img) img{width:calc(50% - 4px)}
+#creator-reader section.bio-portrait div{float:right;width:min(33%,142px);margin:4px 0 8px 16px}
+#creator-reader .bio-portrait img{max-height:min(25vh,202px);object-position:right top}
+#creator-reader .school-photo{filter:grayscale(1) contrast(1.22)}
+#creator-reader:lang(zh) p{line-height:1.78}
+@media(max-width:600px){#creator-reader{box-sizing:border-box;max-width:calc(100vw - 20px);right:10px}#creator-reader h3{line-height:1.4}}
 @media(min-width:960px){
 .hero[data-reading] .letter{transform:translateX(var(--read-shift)) scale(var(--read-scale));transform-origin:left bottom}
 .hero[data-reading] .identity-unit:has([data-reading]) .portrait-proof{visibility:visible}

@@ -1,6 +1,93 @@
 import { readingArchive, dismissArchive } from './archive-reader';
 import { profiles } from './creator-copy';
 import './creator.css';
+const profileMedia: Record<number,[string,string,string]> = {
+ "2": [
+  "/creator/02.webp",
+  "Effra outlet",
+  "埃夫拉河排口"
+ ],
+ "3": [
+  "/creator/03.webp",
+  "Effra street markers",
+  "沿途的河流标记"
+ ],
+ "4": [
+  "/creator/04.webp",
+  "P1ONEER · Yoko Ono",
+  "P1ONEER · 小野洋子"
+ ],
+ "5": [
+  "/creator/05.webp",
+  "Teaching in the classroom",
+  "课堂教学"
+ ],
+ "6": [
+  "/creator/06.webp",
+  "Discussion beside a laptop",
+  "电脑旁的讨论"
+ ],
+ "7": [
+  "/creator/07.webp",
+  "Teaching colleagues",
+  "教师合影"
+ ],
+ "8": [
+  "/creator/08.webp",
+  "GOBELINS summer school",
+  "高布兰暑期班合影"
+ ],
+ "10": [
+  "/creator/10.webp",
+  "Now, Buddha · Camberwell",
+  "坎伯韦尔展出的壁画"
+ ],
+ "11": [
+  "/creator/11.webp",
+  "City collage",
+  "城市拼贴"
+ ],
+ "12": [
+  "/creator/12.webp",
+  "Game box and cards",
+  "桌游与卡牌"
+ ],
+ "13": [
+  "/creator/13.webp",
+  "TOYDUET studies",
+  "TOYDUET 场景设计"
+ ],
+ "14": [
+  "/creator/14.webp",
+  "Yishi Yang at Shanghai Baoshan World Foreign Language School",
+  "杨逸石在上海宝山世界外国语学校"
+ ],
+ "15": [
+  "/practice/astra/5.webp",
+  "Diagram of game interactions",
+  "游戏交互逻辑图"
+ ],
+ "16": [
+  "/portfolio/londinium/3-00.png",
+  "Medieval pilgrim souvenirs",
+  "中世纪朝圣纪念品"
+ ],
+ "17": [
+  "/portfolio/reflection/a00.webp",
+  "MA Illustration · Exhibition archive",
+  "插画硕士展览档案"
+ ],
+ "18": [
+  "/practice/astra/1.webp",
+  "Investigation terminal",
+  "调查终端"
+ ],
+ "19": [
+  "/portfolio/origami/04.webp",
+  "Origami Fans",
+  "折纸苏扇"
+ ]
+};
 import { worlds, type Language } from '../content/worlds';
 const hero = document.querySelector<HTMLElement>('[data-hero]')!;
 const letters = document.querySelector<HTMLElement>('[data-letters]')!;
@@ -90,12 +177,16 @@ function openProfile(target:HTMLElement){
     const photos=node('div');
     for(const id of row[4]){
       const img=new Image();
-      img.src='/creator/'+String(id).padStart(2,'0')+'.webp';
-      img.alt=lang?['埃夫拉河标牌与河岸雕像','吉普赛路上的地下河流标记','P1ONEER 小野洋子封面','课堂教学','电脑旁的课堂讨论','教学团队合影','高布兰暑期课程合影','伦艺网站作品署名','红色丙烯壁画','蓝绿色建筑拼贴','桌游卡盒与卡牌','玩具与玻璃珠场景'][id-2]!:
-        ['River Effra sign and riverside sculpture','Street markers on Gypsy Road','P1ONEER cover featuring Yoko Ono','Teaching a class','Discussion beside a laptop','Teaching colleagues','GOBELINS summer school group','UAL student work credit','Red acrylic mural','Green and blue architectural collage','Boxed tabletop game and cards','TOYDUET scenes with a blue marble'][id-2]!;
+      const media=profileMedia[id]!;
+      img.src=media[0];
+      img.alt=media[lang+1]!;
+      img.decoding='async';
+      if([4,5,6,7,14,19].includes(id)) section.className='bio-portrait';
+      if(id===14) img.className='school-photo';
       photos.append(img);
     }
-    if(row[4].length) section.append(photos);
+    if(section.classList.contains('bio-portrait')) section.insertBefore(photos,section.querySelector('p'));
+    else section.append(photos);
     reader.append(section);
   }
   translateProfile=()=>{
@@ -110,6 +201,7 @@ function openProfile(target:HTMLElement){
     reader.querySelectorAll('section').forEach((section,i)=>{
       const row=entry.entries[i];
       section.querySelector('h3')!.textContent=row[l];
+      section.querySelectorAll('img').forEach((img,j)=>img.alt=profileMedia[row[4][j]!]![l+1]!);
       section.querySelector('p')!.textContent=l?row[3]:row[2];
     });
     fitReader();
